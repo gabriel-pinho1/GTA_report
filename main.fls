@@ -1,6 +1,6 @@
-PWD c:\Users\gabmh\Downloads\Gta_report
+PWD c:\Users\gabmh\Downloads\GTA_report
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\gabmh\Downloads\Gta_report\main.tex
+INPUT c:\Users\gabmh\Downloads\GTA_report\main.tex
 OUTPUT main.log
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
@@ -19,13 +19,13 @@ INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\txtbabel.de
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\arabi\bblopts.cfg
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\arabi\bblopts.cfg
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\arabi\bblopts.cfg
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\babel-portuges\portuguese.ldf
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\babel-portuges\portuguese.ldf
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\babel-portuges\portuguese.ldf
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-portuguese.tex
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-portuguese.tex
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-portuguese.tex
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\pt\babel-pt.ini
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\babel-english\english.ldf
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\babel-english\english.ldf
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\babel-english\english.ldf
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-english.tex
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-english.tex
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-english.tex
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\generic\babel\locale\en\babel-en.ini
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsmath.sty
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsmath.sty
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\amsmath\amsopn.sty
@@ -427,6 +427,9 @@ INPUT main.aux
 INPUT .\Capa.aux
 INPUT .\Capa.aux
 INPUT Capa.aux
+INPUT .\bibliography.aux
+INPUT .\bibliography.aux
+INPUT bibliography.aux
 OUTPUT main.aux
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\context\base\mkii\supp-pdf.mkii
@@ -436,9 +439,10 @@ INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\epstopdf-pkg\epstop
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\00miktex\epstopdf-sys.cfg
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\portuguese.lbx
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\portuguese.lbx
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\portuguese.lbx
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\translations\dicts\translations-basic-dictionary-english.trsl
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\tex\latex\biblatex\lbx\english.lbx
 OUTPUT main.bcf
 INPUT main.bbl
 INPUT .\main.bbl
@@ -452,13 +456,13 @@ OUTPUT Capa.aux
 INPUT .\Capa.tex
 INPUT .\Capa.tex
 INPUT Capa.tex
-INPUT .\figures\tecnico.png
-INPUT .\figures\tecnico.png
-INPUT .\figures\tecnico.png
-INPUT .\figures\tecnico.png
-INPUT .\figures\tecnico.png
-INPUT .\figures\tecnico.png
-INPUT .\figures\tecnico.png
+INPUT .\images\tecnico.png
+INPUT .\images\tecnico.png
+INPUT .\images\tecnico.png
+INPUT .\images\tecnico.png
+INPUT .\images\tecnico.png
+INPUT .\images\tecnico.png
+INPUT .\images\tecnico.png
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\eccc1095.tfm
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\eccc2488.tfm
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\eccc1728.tfm
@@ -481,10 +485,29 @@ OUTPUT main.lof
 INPUT .\1.Introduction.tex
 INPUT .\1.Introduction.tex
 INPUT 1.Introduction.tex
+INPUT .\2 calculations.tex
+INPUT .\2 calculations.tex
+INPUT .\2 calculations.tex
+INPUT .\2 calculations.tex
+INPUT 2 calculations.tex
+INPUT .\3 conclusions.tex
+INPUT .\3 conclusions.tex
+INPUT .\3 conclusions.tex
+INPUT .\3 conclusions.tex
+INPUT 3 conclusions.tex
+INPUT .\4 anexx.tex
+INPUT .\4 anexx.tex
+INPUT .\4 anexx.tex
+INPUT .\4 anexx.tex
+INPUT 4 anexx.tex
+OUTPUT bibliography.aux
 INPUT main.aux
 INPUT .\Capa.aux
 INPUT .\Capa.aux
 INPUT Capa.aux
+INPUT .\bibliography.aux
+INPUT .\bibliography.aux
+INPUT bibliography.aux
 INPUT main.run.xml
 OUTPUT main.run.xml
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbx1095.pk
