@@ -16,5 +16,116 @@
   {}
 \endgroup
 
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{ourairports2026}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=3bf95ae8d429feeafdaae0da3d2a0276}{%
+           family={Megginson},
+           familyi={M\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{3bf95ae8d429feeafdaae0da3d2a0276}
+      \strng{fullhash}{3bf95ae8d429feeafdaae0da3d2a0276}
+      \strng{bibnamehash}{3bf95ae8d429feeafdaae0da3d2a0276}
+      \strng{authorbibnamehash}{3bf95ae8d429feeafdaae0da3d2a0276}
+      \strng{authornamehash}{3bf95ae8d429feeafdaae0da3d2a0276}
+      \strng{authorfullhash}{3bf95ae8d429feeafdaae0da3d2a0276}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://ourairports.com/data/}}
+      \field{note}{Accessed: 2026-09-09}
+      \field{title}{OurAirports Open Aviation Data: Airports and Navaids}
+      \field{year}{2026}
+    \endentry
+    \entry{xplane_navdata}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=c7d34d838c7a54effaba237f594df64d}{%
+           family={{Laminar Research}},
+           familyi={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{c7d34d838c7a54effaba237f594df64d}
+      \strng{fullhash}{c7d34d838c7a54effaba237f594df64d}
+      \strng{bibnamehash}{c7d34d838c7a54effaba237f594df64d}
+      \strng{authorbibnamehash}{c7d34d838c7a54effaba237f594df64d}
+      \strng{authornamehash}{c7d34d838c7a54effaba237f594df64d}
+      \strng{authorfullhash}{c7d34d838c7a54effaba237f594df64d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://developer.x-plane.com/article/navdata-in-x-plane-11/}}
+      \field{note}{Accessed: 2026-09-09}
+      \field{title}{X-Plane Navigation Data Specification and DAFIF En-Route Fix Database}
+      \field{year}{2026}
+    \endentry
+    \entry{vatspy2026}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=e6f887302c5cdbfd3cca0f7004aedd32}{%
+           family={{VATSIM Network}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{e6f887302c5cdbfd3cca0f7004aedd32}
+      \strng{fullhash}{e6f887302c5cdbfd3cca0f7004aedd32}
+      \strng{bibnamehash}{e6f887302c5cdbfd3cca0f7004aedd32}
+      \strng{authorbibnamehash}{e6f887302c5cdbfd3cca0f7004aedd32}
+      \strng{authornamehash}{e6f887302c5cdbfd3cca0f7004aedd32}
+      \strng{authorfullhash}{e6f887302c5cdbfd3cca0f7004aedd32}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/vatsimnetwork/vatspy-data-project}}
+      \field{note}{Accessed: 2026-09-09}
+      \field{title}{VAT-Spy Client Data Update Project: Flight Information Region (FIR) GeoJSON Boundaries}
+      \field{year}{2026}
+    \endentry
+    \entry{daidzic2017}{article}{}
+      \name{author}{1}{}{%
+        {{hash=fd096a46eab5d3f5e2826552795ac796}{%
+           family={Daidzic},
+           familyi={D\bibinitperiod},
+           given={Nihad\bibnamedelima E.},
+           giveni={N\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd096a46eab5d3f5e2826552795ac796}
+      \strng{fullhash}{fd096a46eab5d3f5e2826552795ac796}
+      \strng{bibnamehash}{fd096a46eab5d3f5e2826552795ac796}
+      \strng{authorbibnamehash}{fd096a46eab5d3f5e2826552795ac796}
+      \strng{authornamehash}{fd096a46eab5d3f5e2826552795ac796}
+      \strng{authorfullhash}{fd096a46eab5d3f5e2826552795ac796}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Aviation, Aeronautics, and Aerospace}
+      \field{number}{1}
+      \field{title}{Long and Short-Range Air Navigation on Spherical Earth}
+      \field{volume}{4}
+      \field{year}{2017}
+      \verb{doi}
+      \verb 10.15394/ijaaa.2017.1160
+      \endverb
+    \endentry
+    \entry{eurocontrol2021}{manual}{}
+      \list{location}{1}{%
+        {Brussels, Belgium}%
+      }
+      \list{organization}{1}{%
+        {EUROCONTROL}%
+      }
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labeltitlesource}{title}
+      \field{number}{Doc. 21.60.02}
+      \field{title}{Conditions of Application of the Route Charges System and Conditions of Payment}
+      \field{year}{2021}
+    \endentry
+  \enddatalist
+\endrefsection
 \endinput
 
