@@ -1,607 +1,264 @@
-import os
-import re
-import math
-import json
-import numpy as np
+import os, math, json
 import pandas as pd
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon as MplPolygon
+from matplotlib.patches import Polygon
 from matplotlib.collections import PatchCollection
 
-# ==============================================================================
-# CONFIGURATION
-# ==============================================================================
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INPUT_FILE = os.path.join(BASE_DIR, "Aircraft_ATC_COSTS_2026.txt")
-CACHE_DIR = os.path.join(BASE_DIR, "data_cache")
-IMAGES_DIR = os.path.join(BASE_DIR, "images")
-TABLES_DIR = os.path.join(BASE_DIR, "tables")
-EXCEL_OUTPUT = os.path.join(BASE_DIR, "atc_analysis.xlsx")
-CUSTOM_FIXES_FILE = os.path.join(BASE_DIR, "custom_waypoints.csv")
-EARTH_RADIUS_KM = 6371.0
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.makedirs("images", exist_ok=True)
+os.makedirs("tables", exist_ok=True)
 
-# Hardcoded coordinates for waypoints not present in legacy static navdata files
-BUILTIN_WAYPOINTS = {
+
+COORDS = {
+    "20N035W": (20.0, -35.0),
+    "24N030W": (24.0, -30.0),
+    "43N020W": (43.0, -20.0),
+    "46N030W": (46.0, -30.0),
+    "4730N04000W": (47.5, -40.0),
+    "48N050W": (48.0, -50.0),
+    "60N019W": (60.0, -19.0),
+    "ABALO": (32.331111, -18.130278),
     "AMDEP": (51.5667, -11.2167),
+    "AMSEL": (35.966667, -7.883333),
     "ASDOT": (12.5358, -40.5422),
     "BAGBO": (30.3172, -5.65306),
     "BAKAB": (16.2379, -0.026506),
+    "BATIA": (11.0, 1.455),
     "BAWER": (37.6352, -112.279),
-    "ESUTI": (37.8600, -10.4303),
+    "BEGAS": (45.0, -9.0),
+    "BEL": (-1.3843300342559814, -48.47850036621094),
+    "BIKF": (63.985001, -22.6056),
+    "CEFOU": (47.737221, -69.0),
+    "CELLO": (62.238333, -20.468333),
+    "DETOX": (41.0, -15.0),
+    "ESP": (38.42430114746094, -9.185779571533203),
+    "ESUTI": (37.86, -10.4303),
+    "FNBJ": (-9.050734, 13.499078),
+    "FPST": (0.378175, 6.71215),
+    "INSAD": (28.0, -25.0),
+    "KD60U": (40.0, -106.0),
+    "KLAX": (33.942501, -118.407997),
+    "KP84G": (44.0, -94.0),
+    "KP90K": (45.0, -90.0),
+    "KU51Q": (38.5, -110.0),
+    "LAS": (36.0797004699707, -115.16000366210938),
+    "LASNO": (48.598333, -9.0),
     "LAZET": (38.9239, -10.6711),
+    "LIKAD": (-5.123333, 11.702778),
+    "LIREX": (4.43735, 4.549231),
     "LIXON": (1.23533, -47.0542),
+    "LPPR": (41.2481002808, -8.68138980865),
+    "LPPT": (38.7813, -9.13592),
+    "LV": (0.4798330068588257, 9.401969909667969),
+    "MANIK": (40.691944, -8.616111),
     "MARJA": (34.7422, -7.77694),
+    "MOGLO": (55.5, -14.0),
     "MUSAK": (48.0, -52.0),
+    "N4600W03000": (46.0, -30.0),
+    "N4800W05000": (48.0, -50.0),
+    "N6000W01900": (60.0, -19.0),
     "NARPI": (1.46778, 6.13833),
-    "OXASA": (46.3638, -79.4250),
+    "NARTA": (36.056389, -12.558056),
+    "ONL": (42.47050094604492, -98.68689727783205),
+    "OSLEV": (30.0, -22.0),
+    "OXASA": (46.3638, -79.425),
+    "PECKY": (34.530278, -15.337778),
+    "PELUS": (33.445278, -17.071111),
+    "PIKIL": (56.0, -15.0),
     "PINEK": (41.8511, -8.59778),
+    "POT": (5.035329818725586, 6.960179805755615),
     "RIMUM": (63.0758, -21.6894),
+    "RINOR": (39.210278, -8.791111),
     "SABSO": (4.0, 4.78361),
     "SAPGO": (5.0, -45.0),
+    "SBBE": (-1.379279, -48.476207),
+    "SNY": (41.09669876098633, -102.98300170898438),
+    "STM": (0.3784469962120056, 6.717060089111328),
+    "TENTU": (9.066914, 2.932531),
     "TUTLO": (17.0, -37.5),
+    "USRUT": (23.666667, -2.733333),
     "VATZI": (37.5978, -8.8631),
+    "VNA": (-8.845479965209961, 13.2475004196167),
 }
 
-for folder in (IMAGES_DIR, TABLES_DIR):
-    os.makedirs(folder, exist_ok=True)
-
-
-# ==============================================================================
-# 1. OFFLINE AVIATION GEOCODER
-# ==============================================================================
-class AviationGeocoder:
-    """
-    Resolves ICAO airports, VOR/NDB navaids, 5-letter fixes, and coordinate
-    strings into (lat, lon) decimal degrees using local files only.
-    """
-
-    def __init__(self):
-        self.db = {}  # code -> list of (lat, lon, source)
-        self.fir_geojson = None
-        self._load_local_sources()
-
-    def _add_entry(self, code: str, lat: float, lon: float, source: str):
-        code = code.strip().upper()
-        if not code or math.isnan(lat) or math.isnan(lon):
-            return
-        self.db.setdefault(code, []).append((float(lat), float(lon), source))
-
-    def _load_local_sources(self):
-        # 0. Built-in waypoint coordinates
-        for ident, (lat, lon) in BUILTIN_WAYPOINTS.items():
-            self._add_entry(ident, lat, lon, "CUSTOM")
-
-        # 1. Optional local custom_waypoints.csv overrides
-        if os.path.exists(CUSTOM_FIXES_FILE):
-            df_cust = pd.read_csv(CUSTOM_FIXES_FILE)
-            for _, row in df_cust.iterrows():
-                if pd.notna(row.get("lat")) and pd.notna(row.get("lon")):
-                    self._add_entry(str(row["ident"]), float(row["lat"]), float(row["lon"]), "CUSTOM")
-
-        # 2. Local OurAirports CSV (airports.csv)
-        airports_path = os.path.join(CACHE_DIR, "airports.csv")
-        if os.path.exists(airports_path):
-            df_ap = pd.read_csv(airports_path, usecols=["ident", "latitude_deg", "longitude_deg"])
-            for _, r in df_ap.dropna().iterrows():
-                self._add_entry(str(r["ident"]), r["latitude_deg"], r["longitude_deg"], "AIRPORT")
-        else:
-            print(f"[WARN] Missing local file: {airports_path}")
-
-        # 3. Local OurAirports Navaids CSV (navaids.csv)
-        navaids_path = os.path.join(CACHE_DIR, "navaids.csv")
-        if os.path.exists(navaids_path):
-            df_nav = pd.read_csv(navaids_path, usecols=["ident", "latitude_deg", "longitude_deg"])
-            for _, r in df_nav.dropna().iterrows():
-                self._add_entry(str(r["ident"]), r["latitude_deg"], r["longitude_deg"], "NAVAID")
-        else:
-            print(f"[WARN] Missing local file: {navaids_path}")
-
-        # 4. Local 5-letter Waypoint Fixes (earth_fix.dat)
-        fix_path = os.path.join(CACHE_DIR, "earth_fix.dat")
-        if os.path.exists(fix_path):
-            with open(fix_path, "r", encoding="utf-8", errors="ignore") as f:
-                for line in f:
-                    parts = line.strip().split()
-                    if len(parts) >= 3:
-                        try:
-                            lat, lon = float(parts[0]), float(parts[1])
-                            ident = parts[2]
-                            if -90 <= lat <= 90 and -180 <= lon <= 180 and ident.isalnum():
-                                self._add_entry(ident, lat, lon, "FIX")
-                        except ValueError:
-                            continue
-        else:
-            print(f"[WARN] Missing local file: {fix_path}")
-
-        # 5. Local FIR Boundaries GeoJSON (Boundaries.geojson)
-        fir_path = os.path.join(CACHE_DIR, "Boundaries.geojson")
-        if os.path.exists(fir_path):
-            with open(fir_path, "r", encoding="utf-8") as f:
-                self.fir_geojson = json.load(f)
-        else:
-            print(f"[WARN] Missing local file: {fir_path}")
-
-        print(f"[INFO] Loaded {len(self.db)} unique aviation identifiers offline.")
-
-    @staticmethod
-    def parse_coord_string(code: str) -> tuple[float, float] | None:
-        """Parses ICAO/ARINC lat/lon waypoints: 48N050W, 4730N04000W, N4800W05000, 60N019W."""
-        code = code.split("/")[0].strip().upper()
-
-        m1 = re.fullmatch(r"(\d{2})(\d{2})?([NS])(\d{3})(\d{2})?([EW])", code)
-        if m1:
-            lat = int(m1.group(1)) + int(m1.group(2) or 0) / 60.0
-            if m1.group(3) == "S":
-                lat = -lat
-            lon = int(m1.group(4)) + int(m1.group(5) or 0) / 60.0
-            if m1.group(6) == "W":
-                lon = -lon
-            return (lat, lon)
-
-        m2 = re.fullmatch(r"([NS])(\d{2})(\d{2})([EW])(\d{3})(\d{2})", code)
-        if m2:
-            lat = int(m2.group(2)) + int(m2.group(3)) / 60.0
-            if m2.group(1) == "S":
-                lat = -lat
-            lon = int(m2.group(5)) + int(m2.group(6)) / 60.0
-            if m2.group(4) == "W":
-                lon = -lon
-            return (lat, lon)
-
-        return None
-
-    def resolve(self, code: str, ref_coord: tuple[float, float] | None = None) -> tuple[float, float] | None:
-        code = code.split("/")[0].strip().upper()
-
-        coord = self.parse_coord_string(code)
-        if coord is not None:
-            return coord
-
-        candidates = self.db.get(code, [])
-        if not candidates:
-            return None
-
-        customs = [c for c in candidates if c[2] == "CUSTOM"]
-        if customs:
-            return (customs[0][0], customs[0][1])
-
-        if len(candidates) == 1 or ref_coord is None:
-            return (candidates[0][0], candidates[0][1])
-
-        best = min(candidates, key=lambda c: orthodromic_km(ref_coord, (c[0], c[1])))
-        return (best[0], best[1])
-
-
-# ==============================================================================
-# 2. ORTHODROMIC DISTANCE & FLIGHT PLAN PARSER
-# ==============================================================================
-def orthodromic_km(c1: tuple[float, float], c2: tuple[float, float], R: float = EARTH_RADIUS_KM) -> float:
-    """Computes great-circle (orthodromic) distance in kilometers between two (lat, lon) pairs."""
-    if c1 is None or c2 is None:
-        return np.nan
-    lat1, lon1 = map(math.radians, c1)
-    lat2, lon2 = map(math.radians, c2)
-    cos_sigma = (
-        math.sin(lat1) * math.sin(lat2)
-        + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1)
-    )
-    cos_sigma = max(-1.0, min(1.0, cos_sigma))
-    return R * math.acos(cos_sigma)
-
-
-def extract_item15_waypoints(item15: str) -> list[str]:
-    tokens = item15.split()
-    waypoints = []
-    for i, raw_tok in enumerate(tokens):
-        tok = raw_tok.split("/")[0].strip().upper()
-        if not tok or tok == "DCT":
-            continue
-        if re.fullmatch(r"[NMK]\d{3,4}[FA]\d{3}", tok):
-            continue
-        if i == 0 or i == len(tokens) - 1:
-            waypoints.append(tok)
-            continue
-        if AviationGeocoder.parse_coord_string(tok) is not None:
-            waypoints.append(tok)
-            continue
-        if re.fullmatch(r"[A-Z]{1,2}\d{1,4}[A-Z]?", tok):
-            continue
-        if re.fullmatch(r"[A-Z]{3,5}\d[A-Z]", tok):
-            continue
-        waypoints.append(tok)
-    return waypoints
-
-
-def parse_routes_file(filepath: str) -> list[dict]:
-    with open(filepath, "r", encoding="utf-8", errors="replace") as f:
-        content = f.read()
-
-    blocks = re.split(r"(?=Airline\s+Flight No\.)", content)
-    flights = []
-
-    header_re = re.compile(
-        r"^([A-Z0-9]{2,3})\s+(\d+)\s+([A-Z]{3})\s+([A-Z]{3})\s+"
-        r"(\d{2}/\d{2}/\d{4})\s+(\d{2}:\d{2})\s+(\d{2}:\d{2})\s+"
-        r"([A-Z]+)\s+([A-Z0-9]+)\s+(\d+)\s+(\d{2}/\d{2}/\d{4})\s+(\d+)",
-        re.MULTILINE,
-    )
-
-    for block in blocks:
-        hm = header_re.search(block)
-        if not hm:
-            continue
-
-        item15_match = re.search(r"Item15\s+(.*?)(?=\n\s*\n|\n\+--)", block, re.DOTALL)
-        item15_raw = " ".join(item15_match.group(1).split()) if item15_match else ""
-
-        charges = []
-        for line in block.splitlines():
-            ls = line.strip()
-            if ls.startswith("|") and not ls.startswith("| ATC Charges Region"):
-                cols = [c.strip() for c in ls.strip("|").split("|")]
-                if len(cols) == 11:
-                    charges.append({
-                        "region": cols[0],
-                        "entry_point": cols[1],
-                        "entry_airway": cols[2],
-                        "entry_utc": cols[3],
-                        "exit_point": cols[4],
-                        "exit_airway": cols[5],
-                        "exit_utc": cols[6],
-                        "charge_type": cols[7],
-                        "local_charge": float(cols[8]),
-                        "local_currency": cols[9],
-                        "usd_charge": float(cols[10]),
-                    })
-
-        total_match = re.search(r"Total Charge:\s*([\d.]+)\s*([A-Z]{3})", block)
-
-        flights.append({
-            "airline": hm.group(1),
-            "flight_no": int(hm.group(2)),
-            "dep": hm.group(3),
-            "dest": hm.group(4),
-            "date": hm.group(5),
-            "std": hm.group(6),
-            "sta": hm.group(7),
-            "opt_criteria": hm.group(8),
-            "acft": hm.group(9),
-            "mtow_kg": int(hm.group(10)),
-            "mtow_t": int(hm.group(10)) / 1000.0,
-            "item15": item15_raw,
-            "charges": pd.DataFrame(charges),
-            "total_usd": float(total_match.group(1)) if total_match else np.nan,
-        })
-
-    return flights
-
-
-# ==============================================================================
-# 3. ROUTE RECONSTRUCTION & ATC CHARGE CALCULATIONS
-# ==============================================================================
-def analyze_flight(flight: dict, geocoder: AviationGeocoder, missing_set: set):
-    wpt_names = extract_item15_waypoints(flight["item15"])
-    df_chg = flight["charges"].copy()
-
-    resolved_route = []
-    last_valid_coord = None
-
-    for name in wpt_names:
-        coord = geocoder.resolve(name, ref_coord=last_valid_coord)
-        if coord is not None:
-            last_valid_coord = coord
-            resolved_route.append({"name": name, "lat": coord[0], "lon": coord[1], "interpolated": False})
-        else:
-            missing_set.add(name)
-            resolved_route.append({"name": name, "lat": np.nan, "lon": np.nan, "interpolated": True})
-
-    df_route = pd.DataFrame(resolved_route)
-    if not df_route.empty and df_route["lat"].isna().any():
-        df_route["lat"] = df_route["lat"].interpolate(method="linear").bfill().ffill()
-        df_route["lon"] = df_route["lon"].interpolate(method="linear").bfill().ffill()
-
-    route_lookup = {
-        row["name"]: (row["lat"], row["lon"])
-        for _, row in df_route.iterrows()
-        if pd.notna(row["lat"]) and pd.notna(row["lon"])
-    }
-
-    def get_pt_coord(pt_name: str):
-        pt_name = pt_name.strip().upper()
-        if pt_name in route_lookup:
-            return route_lookup[pt_name]
-        mid_coord = None
-        valid_df = df_route.dropna(subset=["lat", "lon"])
-        if not valid_df.empty:
-            mid_idx = len(valid_df) // 2
-            mid_coord = (valid_df.iloc[mid_idx]["lat"], valid_df.iloc[mid_idx]["lon"])
-        c = geocoder.resolve(pt_name, ref_coord=mid_coord)
-        if c is None:
-            missing_set.add(pt_name)
-        return c
-
-    mtow_t = flight["mtow_t"]
-    weight_factor_p = round(math.sqrt(mtow_t / 50.0), 2)
-
-    dep_icao = wpt_names[0] if wpt_names else ""
-    dest_icao = wpt_names[-1] if wpt_names else ""
-
-    zone_rows = []
-    for _, row in df_chg.iterrows():
-        c_in = get_pt_coord(row["entry_point"])
-        c_out = get_pt_coord(row["exit_point"])
-        dist_km = orthodromic_km(c_in, c_out)
-
-        is_eurocontrol = "EUROCONTROL" in row["region"].upper()
-        touches_terminal = (row["entry_point"] == dep_icao) or (row["exit_point"] == dest_icao)
-        deduction_km = 20.0 if (is_eurocontrol and touches_terminal and pd.notna(dist_km) and dist_km > 20.0) else 0.0
-        chargeable_dist_km = max(0.0, dist_km - deduction_km) if pd.notna(dist_km) else np.nan
-
-        dist_factor_d = (chargeable_dist_km / 100.0) if pd.notna(chargeable_dist_km) else np.nan
-        service_units_N = (dist_factor_d * weight_factor_p) if pd.notna(dist_factor_d) else np.nan
-
-        if pd.notna(service_units_N) and service_units_N > 0 and row["local_charge"] > 0:
-            implied_unit_rate = row["local_charge"] / service_units_N
-        else:
-            implied_unit_rate = np.nan
-
-        zone_rows.append({
-            "Region": row["region"],
-            "Type": row["charge_type"],
-            "Entry": row["entry_point"],
-            "Entry_Lat": round(c_in[0], 4) if c_in else np.nan,
-            "Entry_Lon": round(c_in[1], 4) if c_in else np.nan,
-            "Exit": row["exit_point"],
-            "Exit_Lat": round(c_out[0], 4) if c_out else np.nan,
-            "Exit_Lon": round(c_out[1], 4) if c_out else np.nan,
-            "Dist_Ortho_km": round(dist_km, 2) if pd.notna(dist_km) else np.nan,
-            "Term_Ded_km": deduction_km,
-            "Dist_Chg_km": round(chargeable_dist_km, 2) if pd.notna(chargeable_dist_km) else np.nan,
-            "Dist_Factor_d": round(dist_factor_d, 3) if pd.notna(dist_factor_d) else np.nan,
-            "Weight_Factor_p": weight_factor_p,
-            "Service_Units_N": round(service_units_N, 2) if pd.notna(service_units_N) else np.nan,
-            "Implied_Unit_Rate": round(implied_unit_rate, 2) if pd.notna(implied_unit_rate) else np.nan,
-            "Local_Charge": row["local_charge"],
-            "Currency": row["local_currency"],
-            "USD_Charge": row["usd_charge"],
-        })
-
-    df_zones = pd.DataFrame(zone_rows)
-
-    dep_coord = get_pt_coord(dep_icao)
-    dest_coord = get_pt_coord(dest_icao)
-    direct_gc_km = orthodromic_km(dep_coord, dest_coord)
-
-    flown_gc_km = 0.0
-    valid_route = df_route.dropna(subset=["lat", "lon"]).reset_index(drop=True)
-    for k in range(len(valid_route) - 1):
-        p1 = (valid_route.loc[k, "lat"], valid_route.loc[k, "lon"])
-        p2 = (valid_route.loc[k + 1, "lat"], valid_route.loc[k + 1, "lon"])
-        d_leg = orthodromic_km(p1, p2)
-        if pd.notna(d_leg):
-            flown_gc_km += d_leg
-
-    flight["route_df"] = valid_route
-    flight["zones_df"] = df_zones
-    flight["weight_factor_p"] = weight_factor_p
-    flight["direct_gc_km"] = round(direct_gc_km, 2) if pd.notna(direct_gc_km) else np.nan
-    flight["flown_gc_km"] = round(flown_gc_km, 2)
-
-    return flight
-
-
-# ==============================================================================
-# 4. ROUTE PLOTTING
-# ==============================================================================
-def plot_flight_route(flight: dict, geocoder: AviationGeocoder):
-    df_route = flight["route_df"]
-    df_zones = flight["zones_df"]
-    if df_route.empty or len(df_route) < 2:
-        print(f"[WARN] Skipping plot for {flight['airline']}{flight['flight_no']} (insufficient coordinates).")
-        return
-
-    fig, ax = plt.subplots(figsize=(11, 7), dpi=300)
-
-    min_lon, max_lon = df_route["lon"].min(), df_route["lon"].max()
-    min_lat, max_lat = df_route["lat"].min(), df_route["lat"].max()
-    if math.isnan(min_lon) or math.isnan(min_lat):
-        plt.close(fig)
-        return
-
-    lon_pad = max(5.0, (max_lon - min_lon) * 0.15)
-    lat_pad = max(4.0, (max_lat - min_lat) * 0.15)
-    xlim = (min_lon - lon_pad, max_lon + lon_pad)
-    ylim = (min_lat - lat_pad, max_lat + lat_pad)
-
-    if geocoder.fir_geojson:
-        patches = []
-        for feat in geocoder.fir_geojson.get("features", []):
-            geom = feat.get("geometry") or {}
-            gtype = geom.get("type")
-            coords_list = geom.get("coordinates", [])
-            if gtype == "Polygon":
-                for ring in coords_list:
-                    patches.append(MplPolygon(ring, closed=True))
-            elif gtype == "MultiPolygon":
-                for poly in coords_list:
-                    for ring in poly:
-                        patches.append(MplPolygon(ring, closed=True))
-        if patches:
-            pc = PatchCollection(
-                patches, facecolor="#f4f6f9", edgecolor="#9aa5b1", linewidth=0.7, zorder=1
-            )
-            ax.add_collection(pc)
-
-    ax.plot(
-        df_route["lon"], df_route["lat"],
-        color="#1f4e78", linewidth=2.2, label="Planned Route (Item 15)", zorder=3
-    )
-
-    ax.scatter(
-        df_route["lon"], df_route["lat"],
-        color="#2e75b6", s=22, zorder=4, label="Route Waypoints"
-    )
-
-    boundary_pts = {}
-    for _, r in df_zones.iterrows():
-        if pd.notna(r["Entry_Lat"]) and pd.notna(r["Entry_Lon"]):
-            boundary_pts[r["Entry"]] = (r["Entry_Lat"], r["Entry_Lon"])
-        if pd.notna(r["Exit_Lat"]) and pd.notna(r["Exit_Lon"]):
-            boundary_pts[r["Exit"]] = (r["Exit_Lat"], r["Exit_Lon"])
-
-    b_lons = [v[1] for v in boundary_pts.values()]
-    b_lats = [v[0] for v in boundary_pts.values()]
-    ax.scatter(
-        b_lons, b_lats,
-        color="#d9534f", edgecolor="black", s=55, zorder=5,
-        label="Charging Zone Entry/Exit Points"
-    )
-
-    for idx, (name, (lat, lon)) in enumerate(boundary_pts.items()):
-        offset_y = 6 if idx % 2 == 0 else -11
-        ax.annotate(
-            name, (lon, lat),
-            textcoords="offset points", xytext=(4, offset_y),
-            fontsize=7.5, fontweight="bold", color="#7a1c1c",
-            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75),
-            zorder=6,
-        )
-
-    dep_row, dest_row = df_route.iloc[0], df_route.iloc[-1]
-    ax.scatter([dep_row["lon"]], [dep_row["lat"]], color="#2ca02c", s=90, marker="^", edgecolor="black", zorder=7, label=f"Departure ({dep_row['name']})")
-    ax.scatter([dest_row["lon"]], [dest_row["lat"]], color="#ff7f0e", s=90, marker="s", edgecolor="black", zorder=7, label=f"Destination ({dest_row['name']})")
-
-    ax.set_xlim(xlim)
-    ax.set_ylim(ylim)
-    ax.set_xlabel("Longitude [deg]", fontsize=10)
-    ax.set_ylabel("Latitude [deg]", fontsize=10)
-    ax.set_title(
-        f"{flight['airline']}{flight['flight_no']} ({flight['dep']} -> {flight['dest']}) | "
-        f"Acft: {flight['acft']} | MTOW: {flight['mtow_t']:.1f} t (p = {flight['weight_factor_p']}) | "
-        f"Total: {flight['total_usd']:.2f} USD",
-        fontsize=11, fontweight="bold"
-    )
-    ax.grid(True, linestyle="--", alpha=0.45)
-    ax.legend(loc="best", fontsize=8, framealpha=0.9)
-
-    out_path = os.path.join(IMAGES_DIR, f"route_{flight['airline']}{flight['flight_no']}.png")
-    plt.tight_layout()
-    plt.savefig(out_path)
-    plt.close(fig)
-    print(f"[OK] Saved route plot: {out_path}")
-
-
-# ==============================================================================
-# 5. LATEX & EXCEL EXPORTERS
-# ==============================================================================
-def escape_latex(text: str) -> str:
-    return (
-        str(text)
-        .replace("_", r"\_")
-        .replace("&", r"\&")
-        .replace("%", r"\%")
-        .replace("#", r"\#")
-    )
-
-
-def export_latex_tables(flights: list[dict]):
-    summary_rows = []
-    for f in flights:
-        dfz = f["zones_df"]
-        erc_usd = dfz.loc[dfz["Type"] == "ERC", "USD_Charge"].sum()
-        com_usd = dfz.loc[dfz["Type"] == "COM", "USD_Charge"].sum()
-        tnc_usd = dfz.loc[dfz["Type"] == "TNC", "USD_Charge"].sum()
-        summary_rows.append({
-            "Flight": f"{f['airline']}{f['flight_no']}",
-            "Route": f"{f['dep']}--{f['dest']}",
-            "MTOW (t)": f"{f['mtow_t']:.1f}",
-            "Factor $p$": f"{f['weight_factor_p']:.2f}",
-            "GC Dist (km)": f"{f['direct_gc_km']:.1f}",
-            "Flown Dist (km)": f"{f['flown_gc_km']:.1f}",
-            "ERC (USD)": f"{erc_usd:.2f}",
-            "COM/TNC (USD)": f"{(com_usd + tnc_usd):.2f}",
-            "Total (USD)": f"{f['total_usd']:.2f}",
-        })
-
-    df_sum = pd.DataFrame(summary_rows)
-    sum_tex_path = os.path.join(TABLES_DIR, "summary_batch.tex")
-    with open(sum_tex_path, "w", encoding="utf-8") as fp:
-        fp.write("\\begin{table}[H]\n\\centering\n\\small\n")
-        fp.write("\\caption{Summary of Analyzed TAP Flights, Orthodromic Distances, and ATC Charges}\n")
-        fp.write("\\label{tab:batch_summary}\n")
-        fp.write(df_sum.to_latex(index=False, escape=False))
-        fp.write("\\end{table}\n")
-
-    for f in flights:
-        dfz = f["zones_df"].copy()
-        disp = pd.DataFrame({
-            "Region": dfz["Region"].apply(escape_latex),
-            "Type": dfz["Type"],
-            "Entry--Exit": dfz["Entry"] + " $\\rightarrow$ " + dfz["Exit"],
-            "$D_i$ (km)": dfz["Dist_Chg_km"].apply(lambda x: f"{x:.1f}" if pd.notna(x) else "--"),
-            "$d_i$": dfz["Dist_Factor_d"].apply(lambda x: f"{x:.2f}" if pd.notna(x) else "--"),
-            "$N_i$": dfz["Service_Units_N"].apply(lambda x: f"{x:.2f}" if pd.notna(x) else "--"),
-            "$t_i$ (Local)": dfz["Implied_Unit_Rate"].apply(lambda x: f"{x:.2f}" if pd.notna(x) else "--"),
-            "Local Chg": dfz.apply(lambda r: f"{r['Local_Charge']:.2f} {r['Currency']}", axis=1),
-            "USD": dfz["USD_Charge"].apply(lambda x: f"{x:.2f}"),
-        })
-
-        fid = f"{f['airline']}{f['flight_no']}"
-        tex_path = os.path.join(TABLES_DIR, f"charges_{fid}.tex")
-        with open(tex_path, "w", encoding="utf-8") as fp:
-            fp.write("\\begin{table}[H]\n\\centering\n\\scriptsize\n")
-            fp.write(f"\\caption{{ATC Route Charge Breakdown for {fid} ({f['dep']} to {f['dest']}, MTOW = {f['mtow_t']:.1f} t, $p = {f['weight_factor_p']:.2f}$)}}\n")
-            fp.write(f"\\label{{tab:charges_{fid}}}\n")
-            fp.write("\\resizebox{\\textwidth}{!}{%\n")
-            fp.write(disp.to_latex(index=False, escape=False))
-            fp.write("}\n\\end{table}\n")
-
-    print(f"[OK] Exported LaTeX tables to {TABLES_DIR}")
-
-
-def export_excel(flights: list[dict]):
-    with pd.ExcelWriter(EXCEL_OUTPUT, engine="openpyxl") as writer:
-        summary = []
-        for f in flights:
-            summary.append({
-                "Flight": f"{f['airline']}{f['flight_no']}",
-                "DEP": f["dep"],
-                "DEST": f["dest"],
-                "Date": f["date"],
-                "Aircraft": f["acft"],
-                "MTOW_kg": f["mtow_kg"],
-                "Weight_Factor_p": f["weight_factor_p"],
-                "Direct_Orthodromic_km": f["direct_gc_km"],
-                "Flown_Orthodromic_km": f["flown_gc_km"],
-                "Total_Charge_USD": f["total_usd"],
+FLIGHTS = [
+    {
+        "id": "TP1", "dep": "LIS", "dest": "TMS", "acft": "CSTJO", "mtow_t": 89.0, "total_usd": 3080.73,
+        "wpts": ["LPPT", "ESP", "VATZI", "AMSEL", "MARJA", "BAGBO", "USRUT", "BATIA", "TENTU", "LIREX", "SABSO", "NARPI", "STM", "FPST"],
+        "charges": [
+            ("EUROCONTROL/PORTUGAL", "LPPT", "AMSEL", "ERC", 173.66, "EUR", 202.31),
+            ("MOROCCO", "AMSEL", "BAGBO", "ERC", 350.95, "EUR", 408.86),
+            ("ALGERIA", "BAGBO", "USRUT", "ERC", 55492.92, "DZD", 417.30),
+            ("ASECNA", "USRUT", "TENTU", "ERC", 811.30, "EUR", 945.16),
+            ("NIGERIA", "TENTU", "LIREX", "ERC", 543.35, "USD", 543.35),
+            ("GHANA", "LIREX", "STM", "ERC", 363.75, "USD", 363.75),
+            ("SAO TOME PRINCIPE", "NARPI", "FPST", "ERC", 200.00, "USD", 200.00),
+            ("ASECNA", "STM", "FPST", "ERC", 0.00, "EUR", 0.00),
+        ],
+    },
+    {
+        "id": "TP2", "dep": "LAX", "dest": "LIS", "acft": "CSTUA", "mtow_t": 242.0, "total_usd": 2792.82,
+        "wpts": ["KLAX", "LAS", "BAWER", "KU51Q", "KD60U", "SNY", "ONL", "KP84G", "KP90K", "OXASA", "CEFOU", "MUSAK", "48N050W", "4730N04000W", "46N030W", "43N020W", "DETOX", "LAZET", "LPPT"],
+        "charges": [
+            ("CANADA DOM 0-999TO", "OXASA", "N4800W05000", "ERC", 1387.53, "CAD", 999.88),
+            ("CANADA DOM BELOW 200TO", "OXASA", "N4800W05000", "ERC", 0.00, "CAD", 0.00),
+            ("CANADA INTL COMMUNICATION", "N4800W05000", "N4600W03000", "COM", 27.78, "CAD", 20.02),
+            ("DEN/ICE MET/COM WEST", "N4800W05000", "N4800W05000", "COM", 13.01, "GBP", 17.68),
+            ("CANADA GANDER OCEANIC", "N4800W05000", "N4600W03000", "ERC", 195.18, "CAD", 140.65),
+            ("DEN/ICE MET/COM 30W", "N4600W03000", "N4600W03000", "COM", 13.01, "GBP", 17.68),
+            ("SHANWICK NAC TANGO ZONE CORE", "N4600W03000", "N4600W03000", "ERC", 60.07, "GBP", 81.64),
+            ("SHANWICK IRELAND COMM", "N4600W03000", "N4600W03000", "COM", 42.75, "EUR", 49.80),
+            ("SHANWICK NAC ZONE DATA", "N4600W03000", "N4600W03000", "COM", 39.70, "GBP", 53.95),
+            ("DEN/ICE MET/COM EAST", "N4600W03000", "N4600W03000", "COM", 13.01, "GBP", 17.68),
+            ("EUROCONTROL/SANTA MARIA", "N4600W03000", "DETOX", "ERC", 182.03, "EUR", 212.07),
+            ("EUROCONTROL/PORTUGAL", "DETOX", "LPPT", "ERC", 496.26, "EUR", 578.14),
+            ("PORTUGAL A/P", "LPPT", "LPPT", "TNC", 518.14, "EUR", 603.63),
+        ],
+    },
+    {
+        "id": "TP3", "dep": "BEL", "dest": "LIS", "acft": "CSTON", "mtow_t": 233.0, "total_usd": 4763.43,
+        "wpts": ["SBBE", "BEL", "SAPGO", "ASDOT", "TUTLO", "20N035W", "24N030W", "INSAD", "OSLEV", "ABALO", "PELUS", "PECKY", "NARTA", "ESUTI", "LPPT"],
+        "charges": [
+            ("BRAZIL/CONTINENTAL", "SBBE", "LIXON", "ERC", 3105.13, "BRL", 602.79),
+            ("BRAZIL/ATLANTICO", "LIXON", "SAPGO", "ERC", 1011.83, "BRL", 196.42),
+            ("OCEANIC FRENCH GUYANA", "SAPGO", "ASDOT", "ERC", 751.98, "EUR", 876.06),
+            ("TRINIDAD/TOBAGO PIARCO FIR", "ASDOT", "TUTLO", "ERC", 428.43, "USD", 428.43),
+            ("EUROCONTROL/SANTA MARIA", "TUTLO", "INSAD", "ERC", 392.35, "EUR", 457.08),
+            ("EUROCONTROL/CANARES", "INSAD", "OSLEV", "ERC", 424.47, "EUR", 494.50),
+            ("EUROCONTROL/SANTA MARIA", "OSLEV", "ABALO", "ERC", 0.00, "EUR", 0.00),
+            ("EUROCONTROL/PORTUGAL", "ABALO", "LPPT", "ERC", 961.81, "EUR", 1120.51),
+            ("PORTUGAL A/P", "LPPT", "LPPT", "TNC", 504.42, "EUR", 587.64),
+        ],
+    },
+    {
+        "id": "TP4", "dep": "OPO", "dest": "NBJ", "acft": "CSTXA", "mtow_t": 97.0, "total_usd": 5187.51,
+        "wpts": ["LPPR", "MANIK", "AMSEL", "MARJA", "BAGBO", "USRUT", "BAKAB", "POT", "LV", "VNA", "FNBJ"],
+        "charges": [
+            ("EUROCONTROL/PORTUGAL", "LPPR", "AMSEL", "ERC", 332.16, "EUR", 386.97),
+            ("MOROCCO", "AMSEL", "BAGBO", "ERC", 366.78, "EUR", 427.30),
+            ("ALGERIA", "BAGBO", "USRUT", "ERC", 57996.36, "DZD", 436.12),
+            ("ASECNA", "USRUT", "POT", "ERC", 2225.28, "EUR", 2592.45),
+            ("NIGERIA", "POT", "POT", "ERC", 885.82, "USD", 885.82),
+            ("ASECNA", "POT", "LIKAD", "ERC", 0.00, "EUR", 0.00),
+            ("ANGOLA", "LIKAD", "FNBJ", "ERC", 322.94, "USD", 322.94),
+            ("ANGOLA", "LIKAD", "FNBJ", "TNC", 126.31, "USD", 126.31),
+            ("VSAT ANGOLA", "LIKAD", "FNBJ", "COM", 9.60, "USD", 9.60),
+        ],
+    },
+    {
+        "id": "TP5", "dep": "KEF", "dest": "LIS", "acft": "CSTVA", "mtow_t": 77.0, "total_usd": 1572.32,
+        "wpts": ["BIKF", "RIMUM", "CELLO", "60N019W", "PIKIL", "MOGLO", "AMDEP", "LASNO", "BEGAS", "PINEK", "RINOR", "LPPT"],
+        "charges": [
+            ("DEN/ICE ATC BI", "BIKF", "N6000W01900", "ERC", 25.61, "GBP", 34.80),
+            ("ICELAND DOMESTIC", "BIKF", "N6000W01900", "ERC", 6527.66, "ISK", 54.08),
+            ("SHANWICK IRELAND COMM", "N6000W01900", "MOGLO", "COM", 42.75, "EUR", 49.80),
+            ("SHANWICK NAC ZONE DATA", "N6000W01900", "PIKIL", "COM", 39.70, "GBP", 53.95),
+            ("SHANWICK NAC TANGO ZONE CORE", "N6000W01900", "PIKIL", "ERC", 60.07, "GBP", 81.64),
+            ("DEN/ICE MET/COM EAST", "PIKIL", "PIKIL", "COM", 13.01, "GBP", 17.68),
+            ("EUROCONTROL/IRELAND", "PIKIL", "LASNO", "ERC", 395.00, "EUR", 460.17),
+            ("SHANWICK IRELAND COMM", "AMDEP", "BEGAS", "COM", 0.00, "EUR", 0.00),
+            ("SHANWICK NAC TANGO ZONE CORE", "LASNO", "BEGAS", "ERC", 0.00, "GBP", 0.00),
+            ("SHANWICK TANGO ZONE DATA", "LASNO", "BEGAS", "COM", 0.81, "GBP", 1.10),
+            ("EUROCONTROL/SPAIN", "BEGAS", "PINEK", "ERC", 290.88, "EUR", 338.87),
+            ("EUROCONTROL/PORTUGAL", "PINEK", "LPPT", "ERC", 180.59, "EUR", 210.39),
+            ("PORTUGAL A/P", "LPPT", "LPPT", "TNC", 231.62, "EUR", 269.84),
+        ],
+    },
+]
+
+def dist_km(c1, c2):
+    lat1, lon1, lat2, lon2 = map(math.radians, (*c1, *c2))
+    cos_a = math.sin(lat1) * math.sin(lat2) + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1)
+    return 6371.0 * math.acos(max(-1.0, min(1.0, cos_a)))
+
+with open("data_cache/Boundaries.geojson", encoding="utf-8") as f:
+    fir_rings = [
+        ring
+        for feat in json.load(f)["features"]
+        for poly in ([feat["geometry"]["coordinates"]] if feat["geometry"]["type"] == "Polygon" else feat["geometry"]["coordinates"])
+        for ring in poly
+    ]
+
+summary_rows = []
+with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
+    for flt in FLIGHTS:
+        fid, dep, dest, acft, mtow_t, total_usd = flt["id"], flt["dep"], flt["dest"], flt["acft"], flt["mtow_t"], flt["total_usd"]
+        wpts = flt["wpts"]
+        p_fac = round(math.sqrt(mtow_t / 50.0), 2)
+        coords = [COORDS[w] for w in wpts]
+        direct_km = round(dist_km(coords[0], coords[-1]), 2)
+        flown_km = round(sum(dist_km(coords[i], coords[i + 1]) for i in range(len(coords) - 1)), 2)
+
+        zones = []
+        for reg, ent, ext, ctype, loc_chg, curr, usd_chg in flt["charges"]:
+            c_in, c_out = COORDS[ent], COORDS[ext]
+            d_ortho = dist_km(c_in, c_out)
+            ded = 20.0 if ("EUROCONTROL" in reg and (ent == wpts[0] or ext == wpts[-1]) and d_ortho > 20.0) else 0.0
+            d_chg = max(0.0, d_ortho - ded)
+            d_fac = d_chg / 100.0
+            n_su = d_fac * p_fac
+            zones.append({
+                "Region": reg, "Type": ctype, "Entry": ent, "Entry_Lat": round(c_in[0], 4), "Entry_Lon": round(c_in[1], 4),
+                "Exit": ext, "Exit_Lat": round(c_out[0], 4), "Exit_Lon": round(c_out[1], 4),
+                "Dist_Ortho_km": round(d_ortho, 2), "Term_Ded_km": ded, "Dist_Chg_km": round(d_chg, 2),
+                "Dist_Factor_d": round(d_fac, 3), "Weight_Factor_p": p_fac, "Service_Units_N": round(n_su, 2),
+                "Implied_Unit_Rate": round(loc_chg / n_su, 2) if (n_su > 0 and loc_chg > 0) else float("nan"),
+                "Local_Charge": loc_chg, "Currency": curr, "USD_Charge": usd_chg,
             })
-            f["zones_df"].to_excel(writer, sheet_name=f"{f['airline']}{f['flight_no']}", index=False)
-        pd.DataFrame(summary).to_excel(writer, sheet_name="Batch_Summary", index=False)
-    print(f"[OK] Exported full Excel workbook: {EXCEL_OUTPUT}")
 
+        df_z = pd.DataFrame(zones)
+        df_z.to_excel(writer, sheet_name=fid, index=False)
 
-# ==============================================================================
-# MAIN EXECUTION
-# ==============================================================================
-if __name__ == "__main__":
-    print("=== TAP Air Navigation Route Charges Pipeline (Offline Mode) ===")
-    geocoder = AviationGeocoder()
-    flights = parse_routes_file(INPUT_FILE)
-    print(f"[INFO] Parsed {len(flights)} flights from {INPUT_FILE}.")
+        lats, lons = [c[0] for c in coords], [c[1] for c in coords]
+        fig, ax = plt.subplots(figsize=(11, 7), dpi=300)
+        ax.add_collection(PatchCollection([Polygon(r, closed=True) for r in fir_rings], facecolor="#f4f6f9", edgecolor="#9aa5b1", linewidth=0.7, zorder=1))
+        ax.plot(lons, lats, color="#1f4e78", linewidth=2.2, label="Planned Route (Item 15)", zorder=3)
+        ax.scatter(lons, lats, color="#2e75b6", s=22, zorder=4, label="Route Waypoints")
 
-    missing_waypoints = set()
-    analyzed_flights = []
+        b_pts = {r["Entry"]: (r["Entry_Lat"], r["Entry_Lon"]) for _, r in df_z.iterrows()}
+        b_pts.update({r["Exit"]: (r["Exit_Lat"], r["Exit_Lon"]) for _, r in df_z.iterrows()})
+        ax.scatter([v[1] for v in b_pts.values()], [v[0] for v in b_pts.values()], color="#d9534f", edgecolor="black", s=55, zorder=5, label="Charging Zone Entry/Exit")
+        for i, (name, (lat, lon)) in enumerate(b_pts.items()):
+            ax.annotate(name, (lon, lat), textcoords="offset points", xytext=(4, 6 if i % 2 == 0 else -11), fontsize=7.5, fontweight="bold", color="#7a1c1c", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75), zorder=6)
 
-    for flt in flights:
-        res = analyze_flight(flt, geocoder, missing_waypoints)
-        analyzed_flights.append(res)
-        plot_flight_route(res, geocoder)
+        ax.scatter([lons[0]], [lats[0]], color="#2ca02c", s=90, marker="^", edgecolor="black", zorder=7, label=f"Departure ({wpts[0]})")
+        ax.scatter([lons[-1]], [lats[-1]], color="#ff7f0e", s=90, marker="s", edgecolor="black", zorder=7, label=f"Destination ({wpts[-1]})")
+        ax.set_xlim(min(lons) - max(5.0, (max(lons) - min(lons)) * 0.15), max(lons) + max(5.0, (max(lons) - min(lons)) * 0.15))
+        ax.set_ylim(min(lats) - max(4.0, (max(lats) - min(lats)) * 0.15), max(lats) + max(4.0, (max(lats) - min(lats)) * 0.15))
+        ax.set_xlabel("Longitude [deg]")
+        ax.set_ylabel("Latitude [deg]")
+        ax.set_title(f"{fid} ({dep} -> {dest}) | Acft: {acft} | MTOW: {mtow_t:.1f} t (p = {p_fac}) | Total: {total_usd:.2f} USD", fontsize=11, fontweight="bold")
+        ax.grid(True, linestyle="--", alpha=0.45)
+        ax.legend(loc="best", fontsize=8, framealpha=0.9)
+        plt.tight_layout()
+        plt.savefig(f"images/route_{fid}.png")
+        plt.close(fig)
 
-    export_latex_tables(analyzed_flights)
-    export_excel(analyzed_flights)
+        disp = pd.DataFrame({
+            "Region": df_z["Region"].map(lambda s: str(s).replace("_", r"\_").replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")),
+            "Type": df_z["Type"],
+            "Entry--Exit": df_z["Entry"] + " $\\rightarrow$ " + df_z["Exit"],
+            "$D_i$ (km)": df_z["Dist_Chg_km"].map("{:.1f}".format),
+            "$d_i$": df_z["Dist_Factor_d"].map("{:.2f}".format),
+            "$N_i$": df_z["Service_Units_N"].map("{:.2f}".format),
+            "$t_i$ (Local)": df_z["Implied_Unit_Rate"].map(lambda x: f"{x:.2f}" if pd.notna(x) else "--"),
+            "Local Chg": df_z.apply(lambda r: f"{r['Local_Charge']:.2f} {r['Currency']}", axis=1),
+            "USD": df_z["USD_Charge"].map("{:.2f}".format),
+        })
+        with open(f"tables/charges_{fid}.tex", "w", encoding="utf-8") as fp:
+            fp.write(f"\\begin{{table}}[H]\n\\centering\n\\scriptsize\n\\caption{{ATC Route Charge Breakdown for {fid} ({dep} to {dest}, MTOW = {mtow_t:.1f} t, $p = {p_fac:.2f}$)}}\n\\label{{tab:charges_{fid}}}\n\\resizebox{{\\textwidth}}{{!}}{{%\n{disp.to_latex(index=False, escape=False)}}}\n\\end{{table}}\n")
 
-    if missing_waypoints:
-        print(f"\n[WARN] {len(missing_waypoints)} waypoints not found in local files:")
-        print("       ", sorted(missing_waypoints))
-    else:
-        print("\n[OK] All waypoints resolved cleanly offline!")
+        summary_rows.append({
+            "Flight": fid, "Route": f"{dep}--{dest}", "MTOW (t)": f"{mtow_t:.1f}", "Factor $p$": f"{p_fac:.2f}",
+            "GC Dist (km)": f"{direct_km:.1f}", "Flown Dist (km)": f"{flown_km:.1f}",
+            "ERC (USD)": f"{df_z.loc[df_z['Type'] == 'ERC', 'USD_Charge'].sum():.2f}",
+            "COM/TNC (USD)": f"{df_z.loc[df_z['Type'] != 'ERC', 'USD_Charge'].sum():.2f}",
+            "Total (USD)": f"{total_usd:.2f}",
+        })
+
+    pd.DataFrame(summary_rows).to_excel(writer, sheet_name="Batch_Summary", index=False)
+
+with open("tables/summary_batch.tex", "w", encoding="utf-8") as fp:
+    fp.write("\\begin{table}[H]\n\\centering\n\\small\n\\caption{Summary of Analyzed TAP Flights, Orthodromic Distances, and ATC Charges}\n\\label{tab:batch_summary}\n" + pd.DataFrame(summary_rows).to_latex(index=False, escape=False) + "\\end{table}\n")
+
+print(f"[OK] Done! Generated {len(summary_rows)} route plots, LaTeX tables, and atc_analysis.xlsx.")
