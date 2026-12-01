@@ -259,6 +259,11 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
     pd.DataFrame(summary_rows).to_excel(writer, sheet_name="Batch_Summary", index=False)
 
 with open("tables/summary_batch.tex", "w", encoding="utf-8") as fp:
-    fp.write("\\begin{table}[H]\n\\centering\n\\small\n\\caption{Summary of Analyzed TAP Flights, Orthodromic Distances, and ATC Charges}\n\\label{tab:batch_summary}\n" + pd.DataFrame(summary_rows).to_latex(index=False, escape=False) + "\\end{table}\n")
-
+    fp.write(
+        "\\begin{table}[H]\n\\centering\n\\small\n"
+        "\\caption{Summary of Analyzed TAP Flights, Orthodromic Distances, and ATC Charges}\n"
+        "\\label{tab:batch_summary}\n\\resizebox{\\textwidth}{!}{%\n"
+        + pd.DataFrame(summary_rows).to_latex(index=False, escape=False, column_format="llrrrrrrr")
+        + "}\n\\end{table}\n"
+    )
 print(f"[OK] Done! Generated {len(summary_rows)} route plots, LaTeX tables, and atc_analysis.xlsx.")

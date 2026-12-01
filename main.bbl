@@ -125,6 +125,41 @@
       \field{title}{Conditions of Application of the Route Charges System and Conditions of Payment}
       \field{year}{2021}
     \endentry
+    \entry{ukcaa2026}{manual}{}
+      \list{organization}{1}{%
+        {UK Civil Aviation Authority}%
+      }
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.caa.co.uk/}}
+      \field{note}{Oceanic ADS-B Atlantic and Tango Data Charges}
+      \field{title}{Civil Aviation Authority (Navigation Services Charges) Specification 2026: Shanwick Oceanic Control Area}
+      \field{year}{2026}
+    \endentry
+    \entry{eurocontrol_shanwick}{manual}{}
+      \list{organization}{1}{%
+        {EUROCONTROL}%
+      }
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.eurocontrol.int/publication/shanwick-communication-charges}}
+      \field{title}{Shanwick Communications Charges Collected on Behalf of Ireland (CEI 2026-01)}
+      \field{year}{2026}
+    \endentry
+    \entry{eurocontrol2026}{manual}{}
+      \list{organization}{1}{%
+        {EUROCONTROL}%
+      }
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.eurocontrol.int/ServiceUnits/Dashboard/EnRouteUnitRates.html}}
+      \field{note}{Central Route Charges Office (CRCO)}
+      \field{title}{Adjusted Unit Rates Applicable to 2026 Flights}
+      \field{year}{2026}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
