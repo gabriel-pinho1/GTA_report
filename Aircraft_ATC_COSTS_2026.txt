@@ -1,0 +1,121 @@
+Airline     Flight No.    DEP    DEST    Flight date    STD    STA    Opt. Criteria    Acft    MTOW [KG]    Run date    Sequence
+TP              1         LIS    TMS     10/09/2026    12:00  18:03        MFT        CSTJO      89000     09/09/2026      1
+
+Item15  LPPT N0455F330 ESP6N ESP DCT VATZI DCT AMSEL DCT MARJA DCT BAGBO/N0456F350 UM629 USRUT/N0458F350 UM629 BATIA DCT TENTU/N0456F350 DCT LIREX/N0453F350
+        UR603 SABSO/M077F350 UR603 NARPI DCT STM DCT FPST
+
++----------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+| ATC Charges Region   |  Entry Point  |  Entry Airway  |    Entry UTC     |  Exit Point  |  Exit Airway  |     Exit UTC     |  Charge Type  |   Local Charge |  Local Currency  |   USD Charge |
+|----------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------|
+| EUROCONTROL/PORTUGAL |     LPPT      |     ESP6N      | 10/09/2026 12:14 |    AMSEL     |      DCT      | 10/09/2026 12:44 |      ERC      |         173.66 |       EUR        |       202.31 |
+| MOROCCO              |     AMSEL     |      DCT       | 10/09/2026 12:44 |    BAGBO     |     UM629     | 10/09/2026 13:32 |      ERC      |         350.95 |       EUR        |       408.86 |
+| ALGERIA              |     BAGBO     |     UM629      | 10/09/2026 13:32 |    USRUT     |     UM629     | 10/09/2026 14:29 |      ERC      |       55492.92 |       DZD        |       417.30 |
+| ASECNA               |     USRUT     |     UM629      | 10/09/2026 14:29 |    TENTU     |      DCT      | 10/09/2026 16:34 |      ERC      |         811.30 |       EUR        |       945.16 |
+| NIGERIA              |     TENTU     |      DCT       | 10/09/2026 16:35 |    LIREX     |      DCT      | 10/09/2026 17:14 |      ERC      |         543.35 |       USD        |       543.35 |
+| GHANA                |     LIREX     |      DCT       | 10/09/2026 17:14 |     STM      |      DCT      | 10/09/2026 17:54 |      ERC      |         363.75 |       USD        |       363.75 |
+| SAO TOME PRINCIPE    |     NARPI     |     UR603      | 10/09/2026 17:41 |     FPST     |      DCT      | 10/09/2026 18:03 |      ERC      |         200.00 |       USD        |       200.00 |
+| ASECNA               |      STM      |      DCT       | 10/09/2026 17:54 |     FPST     |      DCT      | 10/09/2026 18:03 |      ERC      |           0.00 |       EUR        |         0.00 |
++----------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+
+                                                                                                                                                                        Total Charge: 3080.73 USD
+
+
+Airline     Flight No.    DEP    DEST    Flight date    STD    STA    Opt. Criteria    Acft    MTOW [KG]    Run date    Sequence
+TP              2         LAX    LIS     10/09/2026    12:00  22:44        MFT        CSTUA     242000     09/09/2026      2
+
+Item15  KLAX N0475F350 DCT LAS DCT BAWER DCT KU51Q DCT KD60U DCT SNY DCT ONL DCT KP84G/N0473F370 DCT KP90K DCT OXASA DCT CEFOU N329C MUSAK/M081F370 DCT
+        48N050W/M081F390 4730N04000W 46N030W 43N020W DCT DETOX DCT LAZET LAZET2A LPPT
+
++------------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+| ATC Charges Region           |  Entry Point  |  Entry Airway  |    Entry UTC     |  Exit Point  |  Exit Airway  |     Exit UTC     |  Charge Type  |   Local Charge |  Local Currency  |   USD Charge |
+|------------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------|
+| CANADA DOM 0-999TO           |     OXASA     |      DCT       | 10/09/2026 16:04 | N4800W05000  |      DCT      | 10/09/2026 18:46 |      ERC      |        1387.53 |       CAD        |       999.88 |
+| CANADA DOM BELOW 200TO       |     OXASA     |      DCT       | 10/09/2026 16:04 | N4800W05000  |      DCT      | 10/09/2026 18:46 |      ERC      |           0.00 |       CAD        |         0.00 |
+| CANADA INTL COMMUNICATION    |  N4800W05000  |      DCT       | 10/09/2026 18:42 | N4600W03000  |      DCT      | 10/09/2026 20:26 |      COM      |          27.78 |       CAD        |        20.02 |
+| DEN/ICE MET/COM WEST         |  N4800W05000  |      DCT       | 10/09/2026 18:46 | N4800W05000  |      DCT      | 10/09/2026 18:49 |      COM      |          13.01 |       GBP        |        17.68 |
+| CANADA GANDER OCEANIC        |  N4800W05000  |      DCT       | 10/09/2026 18:46 | N4600W03000  |      DCT      | 10/09/2026 20:26 |      ERC      |         195.18 |       CAD        |       140.65 |
+| DEN/ICE MET/COM 30W          |  N4600W03000  |      DCT       | 10/09/2026 20:24 | N4600W03000  |      DCT      | 10/09/2026 20:27 |      COM      |          13.01 |       GBP        |        17.68 |
+| SHANWICK NAC TANGO ZONE CORE |  N4600W03000  |      DCT       | 10/09/2026 20:26 | N4600W03000  |      DCT      | 10/09/2026 20:47 |      ERC      |          60.07 |       GBP        |        81.64 |
+| SHANWICK IRELAND COMM        |  N4600W03000  |      DCT       | 10/09/2026 20:26 | N4600W03000  |      DCT      | 10/09/2026 20:47 |      COM      |          42.75 |       EUR        |        49.80 |
+| SHANWICK NAC ZONE DATA       |  N4600W03000  |      DCT       | 10/09/2026 20:26 | N4600W03000  |      DCT      | 10/09/2026 20:47 |      COM      |          39.70 |       GBP        |        53.95 |
+| DEN/ICE MET/COM EAST         |  N4600W03000  |      DCT       | 10/09/2026 20:37 | N4600W03000  |      DCT      | 10/09/2026 20:47 |      COM      |          13.01 |       GBP        |        17.68 |
+| EUROCONTROL/SANTA MARIA      |  N4600W03000  |      DCT       | 10/09/2026 20:47 |    DETOX     |      DCT      | 10/09/2026 21:55 |      ERC      |         182.03 |       EUR        |       212.07 |
+| EUROCONTROL/PORTUGAL         |     DETOX     |      DCT       | 10/09/2026 21:55 |     LPPT     |      DCT      | 10/09/2026 22:44 |      ERC      |         496.26 |       EUR        |       578.14 |
+| PORTUGAL A/P                 |     LPPT      |      DCT       | 10/09/2026 22:44 |     LPPT     |      DCT      | 10/09/2026 22:44 |      TNC      |         518.14 |       EUR        |       603.63 |
++------------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+
+                                                                                                                                                                                Total Charge: 2792.82 USD
+
+
+Airline     Flight No.    DEP    DEST    Flight date    STD    STA    Opt. Criteria    Acft    MTOW [KG]    Run date    Sequence
+TP              3         BEL    LIS     10/09/2026    12:00  19:24        MFT        CSTON     233000     09/09/2026      3
+
+Item15  SBBE M081F370 DCT BEL UZ54 SAPGO/N0471F370 DCT ASDOT DCT TUTLO/M081F370 DCT 20N035W 24N030W/M081F390 DCT INSAD/N0465F380 DCT OSLEV/M081F390 DCT
+        ABALO/N0466F400 DCT PELUS DCT PECKY DCT NARTA DCT ESUTI ESUTI1A LPPT
+
++----------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+| ATC Charges Region         |  Entry Point  |  Entry Airway  |    Entry UTC     |  Exit Point  |  Exit Airway  |     Exit UTC     |  Charge Type  |   Local Charge |  Local Currency  |   USD Charge |
+|----------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------|
+| BRAZIL/CONTINENTAL         |     SBBE      |      DCT       | 10/09/2026 12:16 |    LIXON     |     UZ54      | 10/09/2026 12:43 |      ERC      |        3105.13 |       BRL        |       602.79 |
+| BRAZIL/ATLANTICO           |     LIXON     |      UZ54      | 10/09/2026 12:43 |    SAPGO     |     UZ54      | 10/09/2026 13:16 |      ERC      |        1011.83 |       BRL        |       196.42 |
+| OCEANIC FRENCH GUYANA      |     SAPGO     |      DCT       | 10/09/2026 13:16 |    ASDOT     |      DCT      | 10/09/2026 14:23 |      ERC      |         751.98 |       EUR        |       876.06 |
+| TRINIDAD/TOBAGO PIARCO FIR |     ASDOT     |      DCT       | 10/09/2026 14:23 |    TUTLO     |      DCT      | 10/09/2026 15:03 |      ERC      |         428.43 |       USD        |       428.43 |
+| EUROCONTROL/SANTA MARIA    |     TUTLO     |      DCT       | 10/09/2026 15:03 |    INSAD     |      DCT      | 10/09/2026 17:03 |      ERC      |         392.35 |       EUR        |       457.08 |
+| EUROCONTROL/CANARES        |     INSAD     |      ATS       | 10/09/2026 17:03 |    OSLEV     |      DCT      | 10/09/2026 17:28 |      ERC      |         424.47 |       EUR        |       494.50 |
+| EUROCONTROL/SANTA MARIA    |     OSLEV     |      DCT       | 10/09/2026 17:28 |    ABALO     |      DCT      | 10/09/2026 17:59 |      ERC      |           0.00 |       EUR        |         0.00 |
+| EUROCONTROL/PORTUGAL       |     ABALO     |      DCT       | 10/09/2026 17:59 |     LPPT     |      DCT      | 10/09/2026 19:24 |      ERC      |         961.81 |       EUR        |      1120.51 |
+| PORTUGAL A/P               |     LPPT      |      DCT       | 10/09/2026 19:24 |     LPPT     |      DCT      | 10/09/2026 19:24 |      TNC      |         504.42 |       EUR        |       587.64 |
++----------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+
+                                                                                                                                                                              Total Charge: 4763.43 USD
+
+
+Airline     Flight No.    DEP    DEST    Flight date    STD    STA    Opt. Criteria    Acft    MTOW [KG]    Run date    Sequence
+TP              4         OPO    NBJ     10/09/2026    12:00  19:47        MFT        CSTXA      97000     09/09/2026      4
+
+Item15  LPPR N0459F310 MANIK2R MANIK DCT AMSEL DCT MARJA DCT BAGBO/N0460F330 UM629 USRUT/N0462F330 UM629 BAKAB DCT POT/N0460F350 DCT LV UR526 VNA DCT FNBJ
+
++----------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+| ATC Charges Region   |  Entry Point  |  Entry Airway  |    Entry UTC     |  Exit Point  |  Exit Airway  |     Exit UTC     |  Charge Type  |   Local Charge |  Local Currency  |   USD Charge |
+|----------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------|
+| EUROCONTROL/PORTUGAL |     LPPR      |    MANIK2R     | 10/09/2026 12:14 |    AMSEL     |      DCT      | 10/09/2026 13:00 |      ERC      |         332.16 |       EUR        |       386.97 |
+| MOROCCO              |     AMSEL     |      DCT       | 10/09/2026 13:00 |    BAGBO     |     UM629     | 10/09/2026 13:48 |      ERC      |         366.78 |       EUR        |       427.30 |
+| ALGERIA              |     BAGBO     |     UM629      | 10/09/2026 13:48 |    USRUT     |     UM629     | 10/09/2026 14:45 |      ERC      |       57996.36 |       DZD        |       436.12 |
+| ASECNA               |     USRUT     |     UM629      | 10/09/2026 14:45 |     POT      |      DCT      | 10/09/2026 16:41 |      ERC      |        2225.28 |       EUR        |      2592.45 |
+| NIGERIA              |      POT      |      DCT       | 10/09/2026 16:41 |     POT      |      DCT      | 10/09/2026 17:41 |      ERC      |         885.82 |       USD        |       885.82 |
+| ASECNA               |      POT      |      DCT       | 10/09/2026 17:41 |    LIKAD     |     UR526     | 10/09/2026 19:01 |      ERC      |           0.00 |       EUR        |         0.00 |
+| ANGOLA               |     LIKAD     |     UR526      | 10/09/2026 19:01 |     FNBJ     |      DCT      | 10/09/2026 19:47 |      ERC      |         322.94 |       USD        |       322.94 |
+| ANGOLA               |     LIKAD     |     UR526      | 10/09/2026 19:01 |     FNBJ     |      DCT      | 10/09/2026 19:47 |      TNC      |         126.31 |       USD        |       126.31 |
+| VSAT ANGOLA          |     LIKAD     |     UR526      | 10/09/2026 19:01 |     FNBJ     |      DCT      | 10/09/2026 19:47 |      COM      |           9.60 |       USD        |         9.60 |
++----------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+
+                                                                                                                                                                        Total Charge: 5187.51 USD
+
+
+Airline     Flight No.    DEP    DEST    Flight date    STD    STA    Opt. Criteria    Acft    MTOW [KG]    Run date    Sequence
+TP              5         KEF    LIS     10/09/2026    12:00  16:04        MFT        CSTVA      77000     09/09/2026      5
+
+Item15  BIKF M078F370 DCT RIMUM DCT CELLO DCT 60N019W DCT PIKIL/N0451F370 DCT MOGLO DCT AMDEP/M078F370 DCT LASNO/M078F380 DCT BEGAS/N0448F390 DCT PINEK DCT
+        RINOR DCT LPPT
+
++------------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+| ATC Charges Region           |  Entry Point  |  Entry Airway  |    Entry UTC     |  Exit Point  |  Exit Airway  |     Exit UTC     |  Charge Type  |   Local Charge |  Local Currency  |   USD Charge |
+|------------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------|
+| DEN/ICE ATC BI               |     BIKF      |      DCT       | 10/09/2026 12:10 | N6000W01900  |      DCT      | 10/09/2026 12:41 |      ERC      |          25.61 |       GBP        |        34.80 |
+| ICELAND DOMESTIC             |     BIKF      |      DCT       | 10/09/2026 12:10 | N6000W01900  |      DCT      | 10/09/2026 12:41 |      ERC      |        6527.66 |       ISK        |        54.08 |
+| SHANWICK IRELAND COMM        |  N6000W01900  |      DCT       | 10/09/2026 12:41 |    MOGLO     |      DCT      | 10/09/2026 13:43 |      COM      |          42.75 |       EUR        |        49.80 |
+| SHANWICK NAC ZONE DATA       |  N6000W01900  |      DCT       | 10/09/2026 12:41 |    PIKIL     |      DCT      | 10/09/2026 13:26 |      COM      |          39.70 |       GBP        |        53.95 |
+| SHANWICK NAC TANGO ZONE CORE |  N6000W01900  |      DCT       | 10/09/2026 12:41 |    PIKIL     |      DCT      | 10/09/2026 13:26 |      ERC      |          60.07 |       GBP        |        81.64 |
+| DEN/ICE MET/COM EAST         |     PIKIL     |      DCT       | 10/09/2026 13:21 |    PIKIL     |      DCT      | 10/09/2026 13:26 |      COM      |          13.01 |       GBP        |        17.68 |
+| EUROCONTROL/IRELAND          |     PIKIL     |      DCT       | 10/09/2026 13:26 |    LASNO     |      DCT      | 10/09/2026 14:33 |      ERC      |         395.00 |       EUR        |       460.17 |
+| SHANWICK IRELAND COMM        |     AMDEP     |      DCT       | 10/09/2026 14:12 |    BEGAS     |      DCT      | 10/09/2026 15:02 |      COM      |           0.00 |       EUR        |         0.00 |
+| SHANWICK NAC TANGO ZONE CORE |     LASNO     |      DCT       | 10/09/2026 14:33 |    BEGAS     |      DCT      | 10/09/2026 15:02 |      ERC      |           0.00 |       GBP        |         0.00 |
+| SHANWICK TANGO ZONE DATA     |     LASNO     |      DCT       | 10/09/2026 14:33 |    BEGAS     |      DCT      | 10/09/2026 15:02 |      COM      |           0.81 |       GBP        |         1.10 |
+| EUROCONTROL/SPAIN            |     BEGAS     |      DCT       | 10/09/2026 15:02 |    PINEK     |      DCT      | 10/09/2026 15:27 |      ERC      |         290.88 |       EUR        |       338.87 |
+| EUROCONTROL/PORTUGAL         |     PINEK     |      DCT       | 10/09/2026 15:27 |     LPPT     |      DCT      | 10/09/2026 16:04 |      ERC      |         180.59 |       EUR        |       210.39 |
+| PORTUGAL A/P                 |     LPPT      |      DCT       | 10/09/2026 16:04 |     LPPT     |      DCT      | 10/09/2026 16:04 |      TNC      |         231.62 |       EUR        |       269.84 |
++------------------------------+---------------+----------------+------------------+--------------+---------------+------------------+---------------+----------------+------------------+--------------+
+
+                                                                                                                                                                                Total Charge: 1572.32 USD
+
+

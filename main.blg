@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'main.blg'
+[279] biber-MSWIN64:340> INFO - === 
+[335] Biber.pm:419> INFO - Reading 'main.bcf'
+[528] Biber.pm:976> INFO - Using all citekeys in bib section 0
+[555] Biber.pm:4419> INFO - Processing section 0
+[578] Biber.pm:4610> INFO - Looking for bibtex file 'bibliography.bib' for section 0
+[590] UCollate.pm:68> INFO - Overriding locale 'pt-PT' defaults 'variable = shifted' with 'variable = non-ignorable'
+[590] UCollate.pm:68> INFO - Overriding locale 'pt-PT' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[590] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'pt-PT'
+[591] Biber.pm:4245> INFO - No sort tailoring available for locale 'pt-PT'
+[592] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[592] bbl.pm:763> INFO - Output to main.bbl
+[592] Biber.pm:131> WARN - Data source 'bibliography.bib' is empty, ignoring
+[592] Biber.pm:133> INFO - WARNINGS: 1

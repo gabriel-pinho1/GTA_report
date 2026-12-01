@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{stmaryrd}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\graphicspath{ {./images/} }
+
+% Load Packages.tex BEFORE \title and \author so \doctitle and \docauthor are captured
+\input{Packages}
+
+\title{Route Change Assignment}
+\author{Gabriel Maria Henriques de Pinho, 109689}
+\date{\today}
+
+\begin{document}
+
+\justifying
+\include{Capa}
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+
+\input{1.Introduction}
+
+\newpage
+\nocite{*}
+\printbibliography
+
+\end{document}

@@ -1,0 +1,147 @@
+% --- Document Metadata Macros ---
+\newcommand{\doctitle}{}
+\newcommand{\docauthor}{}
+\newcommand{\project}{Música e Matemática}
+\makeatletter
+\renewcommand{\title}[1]{\gdef\@title{#1}\gdef\doctitle{#1}}
+\renewcommand{\author}[1]{\gdef\@author{#1}\gdef\docauthor{#1}}
+\makeatother
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+% --- Layout & Typography ---
+\usepackage[a4paper, top=2cm, bottom=2cm, right=2cm, left=2cm]{geometry}
+\usepackage{layout}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\linespread{1.3}
+\usepackage[bottom]{footmisc} % Must come BEFORE ragged2e
+\usepackage[document]{ragged2e}
+\usepackage{multicol}
+\setlength{\columnsep}{1cm}
+\usepackage{perpage}
+
+% --- Math & Physics ---
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{esint}
+\usepackage{gensymb}
+\usepackage{siunitx}
+\usepackage{IEEEtrantools}
+\newcommand{\parallelsum}{\mathbin{\!/\mkern-5mu/\!}}
+
+% --- Tables & Lists ---
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tabulary}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{diagbox}
+\usepackage{longtable}
+\usepackage{enumitem}
+\setlength{\arrayrulewidth}{0.3mm}
+\renewcommand{\arraystretch}{1.5}
+
+% --- Graphics, Figures & Captions ---
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{placeins}
+\usepackage{rotating}
+\usepackage{tikz}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage[labelfont=bf]{caption}
+\usepackage{subcaption}
+
+% --- Headings, Sections & Numbering ---
+\usepackage{sectsty}
+\usepackage{titlesec}
+\usepackage{makeidx}
+\renewcommand{\part}[1]{\addcontentsline{toc}{part}{#1}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% --- Code Listings ---
+\usepackage{listings}
+\lstdefinestyle{customc}{
+  belowcaptionskip=1\baselineskip,
+  breaklines=true,
+  frame=leftline,
+  xleftmargin=\parindent,
+  language=C,
+  captionpos=b,
+  showstringspaces=false,
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\bfseries\color{black},
+  commentstyle=\itshape\color{black},
+  identifierstyle=\color{black},
+  stringstyle=\color{black},
+  numbers=left,
+}
+
+\lstset{
+  language=Matlab,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=1,
+  numbersep=5pt,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  tabsize=4,
+  captionpos=b,
+  breaklines=true,
+  breakatwhitespace=true,
+  showspaces=false,
+  showstringspaces=false
+}
+
+% --- Bibliography ---
+\usepackage{csquotes}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{bibliography.bib}
+
+% --- Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\emph{Música e Matemática}}
+\rhead{HACS}
+%\rfoot{Página \thepage}
+
+% --- Titlepage Page-Numbering Hack ---
+\makeatletter
+\renewenvironment{titlepage}
+ {%
+  \if@twocolumn
+    \@restonecoltrue\onecolumn
+  \else
+    \@restonecolfalse\newpage
+  \fi
+  \thispagestyle{empty}%
+ }
+ {%
+  \if@restonecol
+    \twocolumn
+  \else
+    \newpage
+  \fi
+ }
+\makeatother
+
+% --- Hyperlinks (Must be loaded near the very end) ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    citecolor=black,
+}
+\usepackage{bookmark}
