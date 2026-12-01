@@ -2,7 +2,6 @@ import os
 import re
 import math
 import json
-import requests
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -21,46 +20,45 @@ EXCEL_OUTPUT = os.path.join(BASE_DIR, "atc_analysis.xlsx")
 CUSTOM_FIXES_FILE = os.path.join(BASE_DIR, "custom_waypoints.csv")
 EARTH_RADIUS_KM = 6371.0
 
-# Verified coordinates for newer AIRAC waypoints not in legacy navdata
+# Hardcoded coordinates for waypoints not present in legacy static navdata files
 BUILTIN_WAYPOINTS = {
-    "LAZET": (38.9239, -10.6711),  # 385526N 0104016W (LPPT STAR)
-    "ESUTI": (37.8600, -10.4303),  # 375136N 0102549W (LPPT STAR)
+    "AMDEP": (51.5667, -11.2167),
+    "ASDOT": (12.5358, -40.5422),
+    "BAGBO": (30.3172, -5.65306),
+    "BAKAB": (16.2379, -0.026506),
+    "BAWER": (37.6352, -112.279),
+    "ESUTI": (37.8600, -10.4303),
+    "LAZET": (38.9239, -10.6711),
+    "LIXON": (1.23533, -47.0542),
+    "MARJA": (34.7422, -7.77694),
+    "MUSAK": (48.0, -52.0),
+    "NARPI": (1.46778, 6.13833),
+    "OXASA": (46.3638, -79.4250),
+    "PINEK": (41.8511, -8.59778),
+    "RIMUM": (63.0758, -21.6894),
+    "SABSO": (4.0, 4.78361),
+    "SAPGO": (5.0, -45.0),
+    "TUTLO": (17.0, -37.5),
+    "VATZI": (37.5978, -8.8631),
 }
 
-for folder in (CACHE_DIR, IMAGES_DIR, TABLES_DIR):
+for folder in (IMAGES_DIR, TABLES_DIR):
     os.makedirs(folder, exist_ok=True)
 
 
 # ==============================================================================
-# 1. AVIATION DATA LOADER & GEOCODER
+# 1. OFFLINE AVIATION GEOCODER
 # ==============================================================================
 class AviationGeocoder:
     """
     Resolves ICAO airports, VOR/NDB navaids, 5-letter fixes, and coordinate
-    strings into (lat, lon) decimal degrees, disambiguating duplicate fix
-    names by proximity to the previous waypoint along the flight trajectory.
+    strings into (lat, lon) decimal degrees using local files only.
     """
 
     def __init__(self):
         self.db = {}  # code -> list of (lat, lon, source)
         self.fir_geojson = None
-        self._load_sources()
-
-    def _download_if_missing(self, url: str, local_name: str) -> str | None:
-        path = os.path.join(CACHE_DIR, local_name)
-        if os.path.exists(path) and os.path.getsize(path) > 1000:
-            return path
-        try:
-            print(f"[INFO] Downloading {local_name}...")
-            headers = {"User-Agent": "Mozilla/5.0 (Aviation-Route-Analysis)"}
-            r = requests.get(url, headers=headers, timeout=30)
-            r.raise_for_status()
-            with open(path, "wb") as f:
-                f.write(r.content)
-            return path
-        except Exception as e:
-            print(f"[WARN] Could not download {local_name} ({e}). Continuing with available data.")
-            return None
+        self._load_local_sources()
 
     def _add_entry(self, code: str, lat: float, lon: float, source: str):
         code = code.strip().upper()
@@ -68,50 +66,39 @@ class AviationGeocoder:
             return
         self.db.setdefault(code, []).append((float(lat), float(lon), source))
 
-    def _load_sources(self):
-        # 0. Built-in verified coordinates
+    def _load_local_sources(self):
+        # 0. Built-in waypoint coordinates
         for ident, (lat, lon) in BUILTIN_WAYPOINTS.items():
             self._add_entry(ident, lat, lon, "CUSTOM")
 
-        # 1. User's custom overrides (highest priority)
+        # 1. Optional local custom_waypoints.csv overrides
         if os.path.exists(CUSTOM_FIXES_FILE):
             df_cust = pd.read_csv(CUSTOM_FIXES_FILE)
             for _, row in df_cust.iterrows():
                 if pd.notna(row.get("lat")) and pd.notna(row.get("lon")):
                     self._add_entry(str(row["ident"]), float(row["lat"]), float(row["lon"]), "CUSTOM")
 
-        # 2. OurAirports via GitHub mirror (avoids local SSL cert issues)
-        airports_path = self._download_if_missing(
-            "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv",
-            "airports.csv",
-        )
-        if airports_path:
+        # 2. Local OurAirports CSV (airports.csv)
+        airports_path = os.path.join(CACHE_DIR, "airports.csv")
+        if os.path.exists(airports_path):
             df_ap = pd.read_csv(airports_path, usecols=["ident", "latitude_deg", "longitude_deg"])
             for _, r in df_ap.dropna().iterrows():
                 self._add_entry(str(r["ident"]), r["latitude_deg"], r["longitude_deg"], "AIRPORT")
+        else:
+            print(f"[WARN] Missing local file: {airports_path}")
 
-        # 3. OurAirports Navaids via GitHub mirror (VOR, DME, NDB)
-        navaids_path = self._download_if_missing(
-            "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv",
-            "navaids.csv",
-        )
-        if navaids_path:
+        # 3. Local OurAirports Navaids CSV (navaids.csv)
+        navaids_path = os.path.join(CACHE_DIR, "navaids.csv")
+        if os.path.exists(navaids_path):
             df_nav = pd.read_csv(navaids_path, usecols=["ident", "latitude_deg", "longitude_deg"])
             for _, r in df_nav.dropna().iterrows():
                 self._add_entry(str(r["ident"]), r["latitude_deg"], r["longitude_deg"], "NAVAID")
+        else:
+            print(f"[WARN] Missing local file: {navaids_path}")
 
-        # 4. Global 5-letter Waypoint Fixes (X-Plane earth_fix.dat)
-        fix_mirrors = [
-            "https://raw.githubusercontent.com/mcantsin/x-plane-navdata/master/earth_fix.dat",
-            "https://raw.githubusercontent.com/rbarajas/xplane-navdata/master/earth_fix.dat",
-        ]
-        fix_path = None
-        for url in fix_mirrors:
-            fix_path = self._download_if_missing(url, "earth_fix.dat")
-            if fix_path:
-                break
-
-        if fix_path:
+        # 4. Local 5-letter Waypoint Fixes (earth_fix.dat)
+        fix_path = os.path.join(CACHE_DIR, "earth_fix.dat")
+        if os.path.exists(fix_path):
             with open(fix_path, "r", encoding="utf-8", errors="ignore") as f:
                 for line in f:
                     parts = line.strip().split()
@@ -123,17 +110,18 @@ class AviationGeocoder:
                                 self._add_entry(ident, lat, lon, "FIX")
                         except ValueError:
                             continue
+        else:
+            print(f"[WARN] Missing local file: {fix_path}")
 
-        # 5. FIR Boundaries GeoJSON
-        fir_path = self._download_if_missing(
-            "https://raw.githubusercontent.com/vatsimnetwork/vatspy-data-project/master/Boundaries.geojson",
-            "Boundaries.geojson",
-        )
-        if fir_path:
+        # 5. Local FIR Boundaries GeoJSON (Boundaries.geojson)
+        fir_path = os.path.join(CACHE_DIR, "Boundaries.geojson")
+        if os.path.exists(fir_path):
             with open(fir_path, "r", encoding="utf-8") as f:
                 self.fir_geojson = json.load(f)
+        else:
+            print(f"[WARN] Missing local file: {fir_path}")
 
-        print(f"[INFO] Loaded {len(self.db)} unique aviation identifiers into geocoder.")
+        print(f"[INFO] Loaded {len(self.db)} unique aviation identifiers offline.")
 
     @staticmethod
     def parse_coord_string(code: str) -> tuple[float, float] | None:
@@ -208,7 +196,6 @@ def extract_item15_waypoints(item15: str) -> list[str]:
         tok = raw_tok.split("/")[0].strip().upper()
         if not tok or tok == "DCT":
             continue
-        # Skip standalone speed/flight-level strings (both 4-digit knots N0455F330 and 3-digit Mach M078F370)
         if re.fullmatch(r"[NMK]\d{3,4}[FA]\d{3}", tok):
             continue
         if i == 0 or i == len(tokens) - 1:
@@ -217,10 +204,8 @@ def extract_item15_waypoints(item15: str) -> list[str]:
         if AviationGeocoder.parse_coord_string(tok) is not None:
             waypoints.append(tok)
             continue
-        # Skip airways (e.g., UM629, UR603, UZ54, UR526, N329C)
         if re.fullmatch(r"[A-Z]{1,2}\d{1,4}[A-Z]?", tok):
             continue
-        # Skip SID/STAR designators (e.g., ESP6N, LAZET2A, ESUTI1A, MANIK2R)
         if re.fullmatch(r"[A-Z]{3,5}\d[A-Z]", tok):
             continue
         waypoints.append(tok)
@@ -406,7 +391,7 @@ def analyze_flight(flight: dict, geocoder: AviationGeocoder, missing_set: set):
 
 
 # ==============================================================================
-# 4. ROUTE PLOTTING (SAVES PNGS TO ./images/)
+# 4. ROUTE PLOTTING
 # ==============================================================================
 def plot_flight_route(flight: dict, geocoder: AviationGeocoder):
     df_route = flight["route_df"]
@@ -599,7 +584,7 @@ def export_excel(flights: list[dict]):
 # MAIN EXECUTION
 # ==============================================================================
 if __name__ == "__main__":
-    print("=== TAP Air Navigation Route Charges Pipeline ===")
+    print("=== TAP Air Navigation Route Charges Pipeline (Offline Mode) ===")
     geocoder = AviationGeocoder()
     flights = parse_routes_file(INPUT_FILE)
     print(f"[INFO] Parsed {len(flights)} flights from {INPUT_FILE}.")
@@ -616,20 +601,7 @@ if __name__ == "__main__":
     export_excel(analyzed_flights)
 
     if missing_waypoints:
-        print(f"\n[WARN] {len(missing_waypoints)} newer waypoints were not in the open databases and were interpolated:")
+        print(f"\n[WARN] {len(missing_waypoints)} waypoints not found in local files:")
         print("       ", sorted(missing_waypoints))
-        # Preserve any already-entered rows in custom_waypoints.csv while adding remaining missing ones
-        existing = {}
-        if os.path.exists(CUSTOM_FIXES_FILE):
-            old_df = pd.read_csv(CUSTOM_FIXES_FILE)
-            for _, r in old_df.iterrows():
-                if pd.notna(r.get("lat")) and pd.notna(r.get("lon")):
-                    existing[str(r["ident"]).strip().upper()] = (r["lat"], r["lon"])
-        rows = [
-            {"ident": w, "lat": existing.get(w, ("", ""))[0], "lon": existing.get(w, ("", ""))[1]}
-            for w in sorted(missing_waypoints)
-        ]
-        pd.DataFrame(rows).to_csv(CUSTOM_FIXES_FILE, index=False)
-        print(f"[INFO] Updated '{CUSTOM_FIXES_FILE}' with those {len(missing_waypoints)} fixes.")
     else:
-        print("\n[OK] All waypoints resolved cleanly with zero missing fixes!")
+        print("\n[OK] All waypoints resolved cleanly offline!")
