@@ -125,12 +125,70 @@
       \field{title}{Conditions of Application of the Route Charges System and Conditions of Payment}
       \field{year}{2021}
     \endentry
+    \entry{eurocontrol2026}{manual}{}
+      \list{organization}{1}{%
+        {EUROCONTROL}%
+      }
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.eurocontrol.int/ServiceUnits/Dashboard/EnRouteUnitRates.html}}
+      \field{note}{Central Route Charges Office (CRCO)}
+      \field{title}{Adjusted Unit Rates Applicable to 2026 Flights}
+      \field{year}{2026}
+    \endentry
+    \entry{icaodoc7100}{manual}{}
+      \list{organization}{1}{%
+        {International Civil Aviation Organization}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.icao.int/}}
+      \field{note}{Official State-Filed Air Navigation Charges for Morocco, Algeria, Nigeria, Ghana, São Tomé and Príncipe, and Angola}
+      \field{title}{Tariffs for Airports and Air Navigation Services (Doc 7100)}
+      \field{year}{2026}
+    \endentry
+    \entry{asecna2026}{manual}{}
+      \list{organization}{1}{%
+        {ASECNA}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.asecna.aero/}}
+      \field{note}{Agence pour la Sécurité de la Navigation Aérienne en Afrique et à Madagascar}
+      \field{title}{Barème des Redevances Aéronautiques: Redevances de Route}
+      \field{year}{2026}
+    \endentry
+    \entry{nama_aip}{manual}{}
+      \list{organization}{1}{%
+        {Nigerian Airspace Management Agency}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://nama.gov.ng/}}
+      \field{title}{Aeronautical Information Publication (AIP) Nigeria, Part 1 -- General (GEN 4.2: Air Navigation Services Charges)}
+      \field{year}{2026}
+    \endentry
+    \entry{enna_angola_aip}{manual}{}
+      \list{organization}{1}{%
+        {Empresa Nacional de Navegação Aérea (ENNA-EP)}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.enna.co.ao/}}
+      \field{title}{Aeronautical Information Publication (AIP) Angola, Section GEN 4.2: Air Navigation and SADC VSAT Charges}
+      \field{year}{2026}
+    \endentry
     \entry{ukcaa2026}{manual}{}
       \list{organization}{1}{%
         {UK Civil Aviation Authority}%
       }
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://www.caa.co.uk/}}
       \field{note}{Oceanic ADS-B Atlantic and Tango Data Charges}
@@ -141,23 +199,11 @@
       \list{organization}{1}{%
         {EUROCONTROL}%
       }
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://www.eurocontrol.int/publication/shanwick-communication-charges}}
       \field{title}{Shanwick Communications Charges Collected on Behalf of Ireland (CEI 2026-01)}
-      \field{year}{2026}
-    \endentry
-    \entry{eurocontrol2026}{manual}{}
-      \list{organization}{1}{%
-        {EUROCONTROL}%
-      }
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.eurocontrol.int/ServiceUnits/Dashboard/EnRouteUnitRates.html}}
-      \field{note}{Central Route Charges Office (CRCO)}
-      \field{title}{Adjusted Unit Rates Applicable to 2026 Flights}
       \field{year}{2026}
     \endentry
   \enddatalist
