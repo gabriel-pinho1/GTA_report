@@ -2,8 +2,8 @@
 \contentsline {section}{\numberline {1}}{4}{section.1}%
 \contentsline {section}{\numberline {2}Methodology}{4}{section.2}%
 \contentsline {paragraph}{Orthodromic Distance and Trajectory Reconstruction.}{4}{paragraph*.2}%
-\contentsline {paragraph}{EUROCONTROL Route Charges.}{4}{paragraph*.3}%
+\contentsline {paragraph}{ATC Charging Formulations and Tariff Regimes.}{4}{paragraph*.3}%
 \contentsline {section}{\numberline {3}Results and Discussion}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Europe--Africa Corridors (\texttt {TP1} and \texttt {TP4})}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}South Atlantic Corridor (\texttt {TP3})}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}North Atlantic Crossings and Oceanic Flat Fees (\texttt {TP2} and \texttt {TP5})}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.1}Europe--Africa Corridors (\texttt {TP1} and \texttt {TP4})}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}South Atlantic Corridor (\texttt {TP3})}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}North Atlantic Crossings and Oceanic Flat Fees (\texttt {TP2} and \texttt {TP5})}{10}{subsection.3.3}%

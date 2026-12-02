@@ -1,18 +1,18 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main.blg'
-[192] biber-MSWIN64:340> INFO - === 
-[247] Biber.pm:419> INFO - Reading 'main.bcf'
-[437] Biber.pm:976> INFO - Using all citekeys in bib section 0
-[464] Biber.pm:4419> INFO - Processing section 0
-[488] Biber.pm:4610> INFO - Looking for bibtex file 'bibliography.bib' for section 0
-[550] bibtex.pm:1713> INFO - LaTeX decoding ...
-[579] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
-[684] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[684] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[684] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
-[684] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[696] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[702] bbl.pm:763> INFO - Output to main.bbl
-[702] Biber.pm:131> WARN - Duplicate entry key: 'daidzic2017' in file 'bibliography.bib', skipping ...
-[702] Biber.pm:131> WARN - Duplicate entry key: 'eurocontrol2021' in file 'bibliography.bib', skipping ...
-[702] Biber.pm:133> INFO - WARNINGS: 2
+[194] biber-MSWIN64:340> INFO - === 
+[252] Biber.pm:419> INFO - Reading 'main.bcf'
+[447] Biber.pm:976> INFO - Using all citekeys in bib section 0
+[474] Biber.pm:4419> INFO - Processing section 0
+[499] Biber.pm:4610> INFO - Looking for bibtex file 'bibliography.bib' for section 0
+[563] bibtex.pm:1713> INFO - LaTeX decoding ...
+[592] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
+[696] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[696] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[696] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
+[696] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[708] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[714] bbl.pm:763> INFO - Output to main.bbl
+[714] Biber.pm:131> WARN - Duplicate entry key: 'daidzic2017' in file 'bibliography.bib', skipping ...
+[714] Biber.pm:131> WARN - Duplicate entry key: 'eurocontrol2021' in file 'bibliography.bib', skipping ...
+[714] Biber.pm:133> INFO - WARNINGS: 2
