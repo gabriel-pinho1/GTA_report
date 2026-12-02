@@ -19,6 +19,68 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global}
+    \entry{icaodoc7100}{manual}{}
+      \list{organization}{1}{%
+        {International Civil Aviation Organization}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.icao.int/}}
+      \field{note}{Official State-Filed Air Navigation Charges for Morocco, Algeria, Nigeria, Ghana, São Tomé and Príncipe, and Angola}
+      \field{title}{Tariffs for Airports and Air Navigation Services (Doc 7100)}
+      \field{year}{2026}
+    \endentry
+    \entry{eurocontrol2021}{manual}{}
+      \list{location}{1}{%
+        {Brussels, Belgium}%
+      }
+      \list{organization}{1}{%
+        {EUROCONTROL}%
+      }
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{number}{Doc. 21.60.02}
+      \field{title}{Conditions of Application of the Route Charges System and Conditions of Payment}
+      \field{year}{2021}
+    \endentry
+    \entry{asecna2026}{manual}{}
+      \list{organization}{1}{%
+        {ASECNA}%
+      }
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.asecna.aero/}}
+      \field{note}{Agence pour la Sécurité de la Navigation Aérienne en Afrique et à Madagascar}
+      \field{title}{Barème des Redevances Aéronautiques: Redevances de Route}
+      \field{year}{2026}
+    \endentry
+    \entry{ukcaa2026}{manual}{}
+      \list{organization}{1}{%
+        {UK Civil Aviation Authority}%
+      }
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.caa.co.uk/}}
+      \field{note}{Oceanic ADS-B Atlantic and Tango Data Charges}
+      \field{title}{Civil Aviation Authority (Navigation Services Charges) Specification 2026: Shanwick Oceanic Control Area}
+      \field{year}{2026}
+    \endentry
+    \entry{eurocontrol2026}{manual}{}
+      \list{organization}{1}{%
+        {EUROCONTROL}%
+      }
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.eurocontrol.int/ServiceUnits/Dashboard/EnRouteUnitRates.html}}
+      \field{note}{Central Route Charges Office (CRCO)}
+      \field{title}{Adjusted Unit Rates Applicable to 2026 Flights}
+      \field{year}{2026}
+    \endentry
     \entry{ourairports2026}{misc}{}
       \name{author}{1}{}{%
         {{hash=3bf95ae8d429feeafdaae0da3d2a0276}{%
@@ -33,8 +95,8 @@
       \strng{authorbibnamehash}{3bf95ae8d429feeafdaae0da3d2a0276}
       \strng{authornamehash}{3bf95ae8d429feeafdaae0da3d2a0276}
       \strng{authorfullhash}{3bf95ae8d429feeafdaae0da3d2a0276}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://ourairports.com/data/}}
@@ -54,8 +116,8 @@
       \strng{authorbibnamehash}{c7d34d838c7a54effaba237f594df64d}
       \strng{authornamehash}{c7d34d838c7a54effaba237f594df64d}
       \strng{authorfullhash}{c7d34d838c7a54effaba237f594df64d}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://developer.x-plane.com/article/navdata-in-x-plane-11/}}
@@ -75,8 +137,8 @@
       \strng{authorbibnamehash}{e6f887302c5cdbfd3cca0f7004aedd32}
       \strng{authornamehash}{e6f887302c5cdbfd3cca0f7004aedd32}
       \strng{authorfullhash}{e6f887302c5cdbfd3cca0f7004aedd32}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{\url{https://github.com/vatsimnetwork/vatspy-data-project}}
@@ -98,8 +160,8 @@
       \strng{authorbibnamehash}{fd096a46eab5d3f5e2826552795ac796}
       \strng{authornamehash}{fd096a46eab5d3f5e2826552795ac796}
       \strng{authorfullhash}{fd096a46eab5d3f5e2826552795ac796}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{International Journal of Aviation, Aeronautics, and Aerospace}
@@ -110,43 +172,6 @@
       \verb{doi}
       \verb 10.15394/ijaaa.2017.1160
       \endverb
-    \endentry
-    \entry{eurocontrol2021}{manual}{}
-      \list{location}{1}{%
-        {Brussels, Belgium}%
-      }
-      \list{organization}{1}{%
-        {EUROCONTROL}%
-      }
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
-      \field{labeltitlesource}{title}
-      \field{number}{Doc. 21.60.02}
-      \field{title}{Conditions of Application of the Route Charges System and Conditions of Payment}
-      \field{year}{2021}
-    \endentry
-    \entry{enna_angola_aip}{manual}{}
-      \list{organization}{1}{%
-        {Empresa Nacional de Navegação Aérea (ENNA-EP)}%
-      }
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.enna.co.ao/}}
-      \field{title}{Aeronautical Information Publication (AIP) Angola, Section GEN 4.2: Air Navigation and SADC VSAT Charges}
-      \field{year}{2026}
-    \endentry
-    \entry{icaodoc7100}{manual}{}
-      \list{organization}{1}{%
-        {International Civil Aviation Organization}%
-      }
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.icao.int/}}
-      \field{note}{Official State-Filed Air Navigation Charges for Morocco, Algeria, Nigeria, Ghana, São Tomé and Príncipe, and Angola}
-      \field{title}{Tariffs for Airports and Air Navigation Services (Doc 7100)}
-      \field{year}{2026}
     \endentry
     \entry{nama_aip}{manual}{}
       \list{organization}{1}{%
@@ -159,28 +184,15 @@
       \field{title}{Aeronautical Information Publication (AIP) Nigeria, Part 1 -- General (GEN 4.2: Air Navigation Services Charges)}
       \field{year}{2026}
     \endentry
-    \entry{asecna2026}{manual}{}
+    \entry{enna_angola_aip}{manual}{}
       \list{organization}{1}{%
-        {ASECNA}%
+        {Empresa Nacional de Navegação Aérea (ENNA-EP)}%
       }
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.asecna.aero/}}
-      \field{note}{Agence pour la Sécurité de la Navigation Aérienne en Afrique et à Madagascar}
-      \field{title}{Barème des Redevances Aéronautiques: Redevances de Route}
-      \field{year}{2026}
-    \endentry
-    \entry{ukcaa2026}{manual}{}
-      \list{organization}{1}{%
-        {UK Civil Aviation Authority}%
-      }
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.caa.co.uk/}}
-      \field{note}{Oceanic ADS-B Atlantic and Tango Data Charges}
-      \field{title}{Civil Aviation Authority (Navigation Services Charges) Specification 2026: Shanwick Oceanic Control Area}
+      \field{howpublished}{\url{https://www.enna.co.ao/}}
+      \field{title}{Aeronautical Information Publication (AIP) Angola, Section GEN 4.2: Air Navigation and SADC VSAT Charges}
       \field{year}{2026}
     \endentry
     \entry{eurocontrol_shanwick}{manual}{}
@@ -194,16 +206,104 @@
       \field{title}{Shanwick Communications Charges Collected on Behalf of Ireland (CEI 2026-01)}
       \field{year}{2026}
     \endentry
-    \entry{eurocontrol2026}{manual}{}
-      \list{organization}{1}{%
-        {EUROCONTROL}%
+    \entry{navcanada2026}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=0db96f40bcdec5a53bd32ae990dadc6d}{%
+           family={{NAV CANADA}},
+           familyi={N\bibinitperiod}}}%
       }
+      \strng{namehash}{0db96f40bcdec5a53bd32ae990dadc6d}
+      \strng{fullhash}{0db96f40bcdec5a53bd32ae990dadc6d}
+      \strng{bibnamehash}{0db96f40bcdec5a53bd32ae990dadc6d}
+      \strng{authorbibnamehash}{0db96f40bcdec5a53bd32ae990dadc6d}
+      \strng{authornamehash}{0db96f40bcdec5a53bd32ae990dadc6d}
+      \strng{authorfullhash}{0db96f40bcdec5a53bd32ae990dadc6d}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.eurocontrol.int/ServiceUnits/Dashboard/EnRouteUnitRates.html}}
-      \field{note}{Central Route Charges Office (CRCO)}
-      \field{title}{Adjusted Unit Rates Applicable to 2026 Flights}
+      \field{howpublished}{\url{https://www.navcanada.ca/en/aeronautical-information/customer-guide-to-charges.aspx}}
+      \field{title}{{Customer Guide to Charges (Effective Prior to September 1, 2026)}}
+      \field{year}{2026}
+    \endentry
+    \entry{brazil_aip}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=07501616ada3b41aed4526fd19b0054a}{%
+           family={{DECEA / NAV Brasil}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{07501616ada3b41aed4526fd19b0054a}
+      \strng{fullhash}{07501616ada3b41aed4526fd19b0054a}
+      \strng{bibnamehash}{07501616ada3b41aed4526fd19b0054a}
+      \strng{authorbibnamehash}{07501616ada3b41aed4526fd19b0054a}
+      \strng{authornamehash}{07501616ada3b41aed4526fd19b0054a}
+      \strng{authorfullhash}{07501616ada3b41aed4526fd19b0054a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://aisweb.decea.mil.br/}}
+      \field{title}{{AIP Brasil GEN 4.2: Air Navigation Services Charges (TAN)}}
+      \field{year}{2026}
+    \endentry
+    \entry{france_aip}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=cf8cfbf4f3b95b1097287be4c9690eea}{%
+           family={{SIA / DSNA}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{cf8cfbf4f3b95b1097287be4c9690eea}
+      \strng{fullhash}{cf8cfbf4f3b95b1097287be4c9690eea}
+      \strng{bibnamehash}{cf8cfbf4f3b95b1097287be4c9690eea}
+      \strng{authorbibnamehash}{cf8cfbf4f3b95b1097287be4c9690eea}
+      \strng{authornamehash}{cf8cfbf4f3b95b1097287be4c9690eea}
+      \strng{authorfullhash}{cf8cfbf4f3b95b1097287be4c9690eea}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.sia.aviation-civile.gouv.fr/}}
+      \field{title}{{AIP France GEN 4.2: Redevances de Navigation Aérienne (Outre-Mer / Cayenne FIR)}}
+      \field{year}{2026}
+    \endentry
+    \entry{iceland_eaip}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=b4afbeca3cb6d0ca9f0981cbeaa88926}{%
+           family={{Isavia ANS / Avians ehf.}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \strng{fullhash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \strng{bibnamehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \strng{authorbibnamehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \strng{authornamehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \strng{authorfullhash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://eaip.avians.is/}}
+      \field{title}{{Iceland eAIP GEN 4.2: Air Navigation Services Charges}}
+      \field{year}{2026}
+    \endentry
+    \entry{nats_denice}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=3356ef0c89aae3d7d4b87dd47b1a743e}{%
+           family={{NATS}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{fullhash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{bibnamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorbibnamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authornamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorfullhash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.nats.aero/do-it-online/denmark-iceland-charge-rates/}}
+      \field{title}{{Denmark/Iceland Charge Rate Information}}
       \field{year}{2026}
     \endentry
   \enddatalist

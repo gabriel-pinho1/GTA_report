@@ -85,6 +85,14 @@ COORDS = {
     "VNA": (-8.845479965209961, 13.2475004196167),
 }
 
+# ERC regions billed via flat per-crossing or weight-banded fees rather than distance-scaled unit rates
+FLAT_OR_BANDED_ERC = {
+    "GHANA",
+    "SAO TOME PRINCIPE",
+    "CANADA GANDER OCEANIC",
+    "SHANWICK NAC TANGO ZONE CORE",
+}
+
 FLIGHTS = [
     {
         "id": "TP1", "dep": "LIS", "dest": "TMS", "acft": "CSTJO", "mtow_t": 89.0, "total_usd": 3080.73,
@@ -242,9 +250,18 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
             d_chg = max(0.0, d_ortho - ded)
             d_fac = d_chg / 100.0
             n_su = d_fac * p_fac
+
+            is_distance_scaled = (ctype == "ERC") and (reg not in FLAT_OR_BANDED_ERC)
+            implied_rate = (
+                round(loc_chg / n_su, 2)
+                if (is_distance_scaled and n_su > 0 and loc_chg > 0)
+                else float("nan")
+            )
+
             zones.append({
                 "Region": reg,
                 "Type": ctype,
+                "Tariff_Basis": "Distance-Scaled" if is_distance_scaled else "Flat / Fixed / Non-ERC",
                 "Entry": ent,
                 "Entry_Lat": round(c_in[0], 4),
                 "Entry_Lon": round(c_in[1], 4),
@@ -257,7 +274,7 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
                 "Dist_Factor_d": round(d_fac, 3),
                 "Weight_Factor_p": p_fac,
                 "Service_Units_N": round(n_su, 2),
-                "Implied_Unit_Rate": round(loc_chg / n_su, 2) if (n_su > 0 and loc_chg > 0) else float("nan"),
+                "Implied_Unit_Rate": implied_rate,
                 "Local_Charge": loc_chg,
                 "Currency": curr,
                 "USD_Charge": usd_chg,
@@ -307,7 +324,7 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
         ax.set_ylim(min(lats) - max(4.0, (max(lats) - min(lats)) * 0.15), max(lats) + max(4.0, (max(lats) - min(lats)) * 0.15))
         ax.set_xlabel("Longitude [deg]")
         ax.set_ylabel("Latitude [deg]")
-        ax.set_title(f"{fid} ({dep} -> {dest}) | Acft: {acft} | MTOW: {mtow_t:.1f} t (p = {p_fac}) | Total: {total_usd:.2f} USD", fontsize=11, fontweight="bold")
+        ax.set_title(f"{fid} ({dep} -> {dest}) | Acft: {acft} | MTOW: {mtow_t:.1f} t (p = {p_fac:.2f}) | Total: {total_usd:.2f} USD", fontsize=11, fontweight="bold")
         ax.grid(True, linestyle="--", alpha=0.35, zorder=0.5)
 
         handles, labels = ax.get_legend_handles_labels()
