@@ -1,18 +1,18 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main.blg'
-[190] biber-MSWIN64:340> INFO - === 
-[245] Biber.pm:419> INFO - Reading 'main.bcf'
-[433] Biber.pm:976> INFO - Using all citekeys in bib section 0
-[460] Biber.pm:4419> INFO - Processing section 0
-[483] Biber.pm:4610> INFO - Looking for bibtex file 'bibliography.bib' for section 0
-[545] bibtex.pm:1713> INFO - LaTeX decoding ...
-[575] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
-[683] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[192] biber-MSWIN64:340> INFO - === 
+[247] Biber.pm:419> INFO - Reading 'main.bcf'
+[437] Biber.pm:976> INFO - Using all citekeys in bib section 0
+[464] Biber.pm:4419> INFO - Processing section 0
+[488] Biber.pm:4610> INFO - Looking for bibtex file 'bibliography.bib' for section 0
+[550] bibtex.pm:1713> INFO - LaTeX decoding ...
+[579] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
 [684] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[685] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
-[685] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[697] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[684] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[684] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'en-US'
+[684] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[696] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
 [702] bbl.pm:763> INFO - Output to main.bbl
-[703] Biber.pm:131> WARN - Duplicate entry key: 'daidzic2017' in file 'bibliography.bib', skipping ...
-[703] Biber.pm:131> WARN - Duplicate entry key: 'eurocontrol2021' in file 'bibliography.bib', skipping ...
-[703] Biber.pm:133> INFO - WARNINGS: 2
+[702] Biber.pm:131> WARN - Duplicate entry key: 'daidzic2017' in file 'bibliography.bib', skipping ...
+[702] Biber.pm:131> WARN - Duplicate entry key: 'eurocontrol2021' in file 'bibliography.bib', skipping ...
+[702] Biber.pm:133> INFO - WARNINGS: 2

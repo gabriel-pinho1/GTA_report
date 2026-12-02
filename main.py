@@ -1,13 +1,17 @@
-import os, math, json
+import os
+import math
+import json
+import urllib.request
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 from matplotlib.collections import PatchCollection
+from matplotlib.lines import Line2D
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs("images", exist_ok=True)
 os.makedirs("tables", exist_ok=True)
-
+os.makedirs("data_cache", exist_ok=True)
 
 COORDS = {
     "20N035W": (20.0, -35.0),
@@ -166,23 +170,64 @@ FLIGHTS = [
     },
 ]
 
+
 def dist_km(c1, c2):
     lat1, lon1, lat2, lon2 = map(math.radians, (*c1, *c2))
     cos_a = math.sin(lat1) * math.sin(lat2) + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1)
     return 6371.0 * math.acos(max(-1.0, min(1.0, cos_a)))
 
-with open("data_cache/Boundaries.geojson", encoding="utf-8") as f:
-    fir_rings = [
-        ring
-        for feat in json.load(f)["features"]
-        for poly in ([feat["geometry"]["coordinates"]] if feat["geometry"]["type"] == "Polygon" else feat["geometry"]["coordinates"])
-        for ring in poly
-    ]
+
+def gc_arc(c1, c2, n=60):
+    lat1, lon1, lat2, lon2 = map(math.radians, (*c1, *c2))
+    d = 2 * math.asin(math.sqrt(
+        math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    ))
+    if d == 0:
+        return [c1[0], c2[0]], [c1[1], c2[1]]
+    lats, lons = [], []
+    for i in range(n + 1):
+        f = i / n
+        a = math.sin((1 - f) * d) / math.sin(d)
+        b = math.sin(f * d) / math.sin(d)
+        x = a * math.cos(lat1) * math.cos(lon1) + b * math.cos(lat2) * math.cos(lon2)
+        y = a * math.cos(lat1) * math.sin(lon1) + b * math.cos(lat2) * math.sin(lon2)
+        z = a * math.sin(lat1) + b * math.sin(lat2)
+        lats.append(math.degrees(math.atan2(z, math.sqrt(x ** 2 + y ** 2))))
+        lons.append(math.degrees(math.atan2(y, x)))
+    return lats, lons
+
+
+def load_geojson_rings(filepath):
+    with open(filepath, encoding="utf-8") as f:
+        data = json.load(f)
+    rings = []
+    for feat in data.get("features", []):
+        geom = feat.get("geometry")
+        if not geom:
+            continue
+        polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+        for poly in polys:
+            rings.append(poly[0])
+    return rings
+
+
+def get_land_rings():
+    land_path = "data_cache/ne_50m_land.geojson"
+    if not os.path.exists(land_path):
+        url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
+        urllib.request.urlretrieve(url, land_path)
+    return load_geojson_rings(land_path)
+
+
+land_rings = get_land_rings()
+fir_rings = load_geojson_rings("data_cache/Boundaries.geojson")
 
 summary_rows = []
 with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
     for flt in FLIGHTS:
-        fid, dep, dest, acft, mtow_t, total_usd = flt["id"], flt["dep"], flt["dest"], flt["acft"], flt["mtow_t"], flt["total_usd"]
+        fid, dep, dest, acft, mtow_t, total_usd = (
+            flt["id"], flt["dep"], flt["dest"], flt["acft"], flt["mtow_t"], flt["total_usd"]
+        )
         wpts = flt["wpts"]
         p_fac = round(math.sqrt(mtow_t / 50.0), 2)
         coords = [COORDS[w] for w in wpts]
@@ -198,38 +243,77 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
             d_fac = d_chg / 100.0
             n_su = d_fac * p_fac
             zones.append({
-                "Region": reg, "Type": ctype, "Entry": ent, "Entry_Lat": round(c_in[0], 4), "Entry_Lon": round(c_in[1], 4),
-                "Exit": ext, "Exit_Lat": round(c_out[0], 4), "Exit_Lon": round(c_out[1], 4),
-                "Dist_Ortho_km": round(d_ortho, 2), "Term_Ded_km": ded, "Dist_Chg_km": round(d_chg, 2),
-                "Dist_Factor_d": round(d_fac, 3), "Weight_Factor_p": p_fac, "Service_Units_N": round(n_su, 2),
+                "Region": reg,
+                "Type": ctype,
+                "Entry": ent,
+                "Entry_Lat": round(c_in[0], 4),
+                "Entry_Lon": round(c_in[1], 4),
+                "Exit": ext,
+                "Exit_Lat": round(c_out[0], 4),
+                "Exit_Lon": round(c_out[1], 4),
+                "Dist_Ortho_km": round(d_ortho, 2),
+                "Term_Ded_km": ded,
+                "Dist_Chg_km": round(d_chg, 2),
+                "Dist_Factor_d": round(d_fac, 3),
+                "Weight_Factor_p": p_fac,
+                "Service_Units_N": round(n_su, 2),
                 "Implied_Unit_Rate": round(loc_chg / n_su, 2) if (n_su > 0 and loc_chg > 0) else float("nan"),
-                "Local_Charge": loc_chg, "Currency": curr, "USD_Charge": usd_chg,
+                "Local_Charge": loc_chg,
+                "Currency": curr,
+                "USD_Charge": usd_chg,
             })
 
         df_z = pd.DataFrame(zones)
         df_z.to_excel(writer, sheet_name=fid, index=False)
 
         lats, lons = [c[0] for c in coords], [c[1] for c in coords]
+        gc_lats, gc_lons = gc_arc(coords[0], coords[-1])
+
         fig, ax = plt.subplots(figsize=(11, 7), dpi=300)
-        ax.add_collection(PatchCollection([Polygon(r, closed=True) for r in fir_rings], facecolor="#f4f6f9", edgecolor="#9aa5b1", linewidth=0.7, zorder=1))
+        ax.set_facecolor("#d9e8f5")
+
+        ax.add_collection(PatchCollection(
+            [Polygon(r, closed=True) for r in land_rings],
+            facecolor="#f2efe9", edgecolor="#7f8c8d", linewidth=0.6, zorder=1
+        ))
+
+        ax.add_collection(PatchCollection(
+            [Polygon(r, closed=True) for r in fir_rings],
+            facecolor="none", edgecolor="#6c7a89", linestyle="--", linewidth=0.65, alpha=0.8, zorder=2
+        ))
+
+        ax.plot(gc_lons, gc_lats, color="#7f8c8d", linestyle=":", linewidth=1.4, label="Direct Great-Circle Path", zorder=2.5)
         ax.plot(lons, lats, color="#1f4e78", linewidth=2.2, label="Planned Route (Item 15)", zorder=3)
         ax.scatter(lons, lats, color="#2e75b6", s=22, zorder=4, label="Route Waypoints")
 
         b_pts = {r["Entry"]: (r["Entry_Lat"], r["Entry_Lon"]) for _, r in df_z.iterrows()}
         b_pts.update({r["Exit"]: (r["Exit_Lat"], r["Exit_Lon"]) for _, r in df_z.iterrows()})
-        ax.scatter([v[1] for v in b_pts.values()], [v[0] for v in b_pts.values()], color="#d9534f", edgecolor="black", s=55, zorder=5, label="Charging Zone Entry/Exit")
+        ax.scatter(
+            [v[1] for v in b_pts.values()],
+            [v[0] for v in b_pts.values()],
+            color="#d9534f", edgecolor="black", s=55, zorder=5, label="Charging Zone Entry/Exit"
+        )
         for i, (name, (lat, lon)) in enumerate(b_pts.items()):
-            ax.annotate(name, (lon, lat), textcoords="offset points", xytext=(4, 6 if i % 2 == 0 else -11), fontsize=7.5, fontweight="bold", color="#7a1c1c", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75), zorder=6)
+            ax.annotate(
+                name, (lon, lat), textcoords="offset points",
+                xytext=(4, 6 if i % 2 == 0 else -11), fontsize=7.5, fontweight="bold", color="#7a1c1c",
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8), zorder=6
+            )
 
         ax.scatter([lons[0]], [lats[0]], color="#2ca02c", s=90, marker="^", edgecolor="black", zorder=7, label=f"Departure ({wpts[0]})")
         ax.scatter([lons[-1]], [lats[-1]], color="#ff7f0e", s=90, marker="s", edgecolor="black", zorder=7, label=f"Destination ({wpts[-1]})")
+
         ax.set_xlim(min(lons) - max(5.0, (max(lons) - min(lons)) * 0.15), max(lons) + max(5.0, (max(lons) - min(lons)) * 0.15))
         ax.set_ylim(min(lats) - max(4.0, (max(lats) - min(lats)) * 0.15), max(lats) + max(4.0, (max(lats) - min(lats)) * 0.15))
         ax.set_xlabel("Longitude [deg]")
         ax.set_ylabel("Latitude [deg]")
         ax.set_title(f"{fid} ({dep} -> {dest}) | Acft: {acft} | MTOW: {mtow_t:.1f} t (p = {p_fac}) | Total: {total_usd:.2f} USD", fontsize=11, fontweight="bold")
-        ax.grid(True, linestyle="--", alpha=0.45)
-        ax.legend(loc="best", fontsize=8, framealpha=0.9)
+        ax.grid(True, linestyle="--", alpha=0.35, zorder=0.5)
+
+        handles, labels = ax.get_legend_handles_labels()
+        handles.append(Line2D([0], [0], color="#6c7a89", linestyle="--", linewidth=0.9, label="FIR Boundaries"))
+        ax.legend(handles=handles, loc="best", fontsize=8, framealpha=0.92)
+
         plt.tight_layout()
         plt.savefig(f"images/route_{fid}.png")
         plt.close(fig)
@@ -246,11 +330,20 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
             "USD": df_z["USD_Charge"].map("{:.2f}".format),
         })
         with open(f"tables/charges_{fid}.tex", "w", encoding="utf-8") as fp:
-            fp.write(f"\\begin{{table}}[H]\n\\centering\n\\scriptsize\n\\caption{{ATC Route Charge Breakdown for {fid} ({dep} to {dest}, MTOW = {mtow_t:.1f} t, $p = {p_fac:.2f}$)}}\n\\label{{tab:charges_{fid}}}\n\\resizebox{{\\textwidth}}{{!}}{{%\n{disp.to_latex(index=False, escape=False)}}}\n\\end{{table}}\n")
+            fp.write(
+                f"\\begin{{table}}[H]\n\\centering\n\\scriptsize\n"
+                f"\\caption{{ATC Route Charge Breakdown for {fid} ({dep} to {dest}, MTOW = {mtow_t:.1f} t, $p = {p_fac:.2f}$)}}\n"
+                f"\\label{{tab:charges_{fid}}}\n\\resizebox{{\\textwidth}}{{!}}{{%\n"
+                f"{disp.to_latex(index=False, escape=False)}}}\n\\end{{table}}\n"
+            )
 
         summary_rows.append({
-            "Flight": fid, "Route": f"{dep}--{dest}", "MTOW (t)": f"{mtow_t:.1f}", "Factor $p$": f"{p_fac:.2f}",
-            "GC Dist (km)": f"{direct_km:.1f}", "Flown Dist (km)": f"{flown_km:.1f}",
+            "Flight": fid,
+            "Route": f"{dep}--{dest}",
+            "MTOW (t)": f"{mtow_t:.1f}",
+            "Factor $p$": f"{p_fac:.2f}",
+            "GC Dist (km)": f"{direct_km:.1f}",
+            "Flown Dist (km)": f"{flown_km:.1f}",
             "ERC (USD)": f"{df_z.loc[df_z['Type'] == 'ERC', 'USD_Charge'].sum():.2f}",
             "COM/TNC (USD)": f"{df_z.loc[df_z['Type'] != 'ERC', 'USD_Charge'].sum():.2f}",
             "Total (USD)": f"{total_usd:.2f}",
@@ -266,4 +359,5 @@ with open("tables/summary_batch.tex", "w", encoding="utf-8") as fp:
         + pd.DataFrame(summary_rows).to_latex(index=False, escape=False, column_format="llrrrrrrr")
         + "}\n\\end{table}\n"
     )
+
 print(f"[OK] Done! Generated {len(summary_rows)} route plots, LaTeX tables, and atc_analysis.xlsx.")

@@ -7,4 +7,3 @@
 \contentsline {subsection}{\numberline {3.1}Europe--Africa Corridors (\texttt {TP1} and \texttt {TP4})}{5}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}South Atlantic Corridor (\texttt {TP3})}{7}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}North Atlantic Crossings and Oceanic Flat Fees (\texttt {TP2} and \texttt {TP5})}{8}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Tariff Currency, Billing Edge Cases, and Modeling Limitations}{10}{subsection.3.4}%
