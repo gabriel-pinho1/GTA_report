@@ -335,21 +335,21 @@
     \endentry
     \entry{iceland_eaip}{misc}{}
       \name{author}{1}{}{%
-        {{hash=b4afbeca3cb6d0ca9f0981cbeaa88926}{%
-           family={{Isavia ANS / Avians ehf.}},
+        {{hash=b67ca32e2553bd3313c7aced6f183e70}{%
+           family={{Isavia ANS ehf.}},
            familyi={I\bibinitperiod}}}%
       }
-      \strng{namehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
-      \strng{fullhash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
-      \strng{bibnamehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
-      \strng{authorbibnamehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
-      \strng{authornamehash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
-      \strng{authorfullhash}{b4afbeca3cb6d0ca9f0981cbeaa88926}
+      \strng{namehash}{b67ca32e2553bd3313c7aced6f183e70}
+      \strng{fullhash}{b67ca32e2553bd3313c7aced6f183e70}
+      \strng{bibnamehash}{b67ca32e2553bd3313c7aced6f183e70}
+      \strng{authorbibnamehash}{b67ca32e2553bd3313c7aced6f183e70}
+      \strng{authornamehash}{b67ca32e2553bd3313c7aced6f183e70}
+      \strng{authorfullhash}{b67ca32e2553bd3313c7aced6f183e70}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://eaip.avians.is/}}
+      \field{howpublished}{\url{https://eaip.isavia.is/}}
       \field{title}{{Iceland} {eAIP} {GEN} 4.2: Air Navigation Services Charges}
       \field{year}{2026}
     \endentry
@@ -372,6 +372,27 @@
       \field{howpublished}{\url{https://www.nats.aero/do-it-online/denmark-iceland-charge-rates/}}
       \field{title}{{Denmark}/{Iceland} Charge Rate Information}
       \field{year}{2026}
+    \endentry
+    \entry{portugal_aip}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=b50235f539913777cef82c5cf2566669}{%
+           family={{NAV Portugal}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{b50235f539913777cef82c5cf2566669}
+      \strng{fullhash}{b50235f539913777cef82c5cf2566669}
+      \strng{bibnamehash}{b50235f539913777cef82c5cf2566669}
+      \strng{authorbibnamehash}{b50235f539913777cef82c5cf2566669}
+      \strng{authornamehash}{b50235f539913777cef82c5cf2566669}
+      \strng{authorfullhash}{b50235f539913777cef82c5cf2566669}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://ais.nav.pt/}}
+      \field{title}{Aeronautical Information Publication ({AIP}) {Portugal}, Part 1 -- General ({GEN} 4.2: Air Navigation Services Charges)}
+      \field{year}{2026}
+      \true{nocite}
     \endentry
   \enddatalist
 \endrefsection

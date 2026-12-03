@@ -590,6 +590,7 @@ INPUT .\images\route_TP4.png
 INPUT .\tables\charges_TP4.tex
 INPUT .\tables\charges_TP4.tex
 INPUT tables\charges_TP4.tex
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecti0800.tfm
 INPUT .\images\route_TP3.png
 INPUT .\images\route_TP3.png
 INPUT .\images\route_TP3.png
@@ -637,6 +638,8 @@ INPUT main.run.xml
 OUTPUT main.run.xml
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1095.pk
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1095.pk
+INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecti0800.pk
+INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecti0800.pk
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
 INPUT C:\Users\gabmh\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbx1200.pk

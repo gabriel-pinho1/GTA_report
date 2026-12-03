@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber main"] 1796300177.79046 "main.bcf" "main.bbl" "main" 1796300196.57531 0
+["biber main"] 1796300177.79046 "main.bcf" "main.bbl" "main" 1796306719.25398 0
   "bibliography.bib" 1796298212 5032 02ac41b27c37722c801372f0bc78f989 ""
-  "main.bcf" 1796300195 111803 fb99c2fa22c6cc88f68f999f18d35b0c "pdflatex"
+  "main.bcf" 1796306718 111803 fb99c2fa22c6cc88f68f999f18d35b0c "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796300182.59857 "c:/Users/gabmh/Downloads/GTA_report/main.tex" "main.pdf" "main" 1796300196.57728 0
-  "2 calculations.tex" 1796300162 33964 6374ee7ade979e5dfc1546d58b479725 ""
+["pdflatex"] 1796306705.02079 "c:/Users/gabmh/Downloads/GTA_report/main.tex" "main.pdf" "main" 1796306719.25609 0
+  "2 calculations.tex" 1796306691 35577 74b83aa07767a69fc0ab77e09a8eea7d ""
   "4 anexx.tex" 1796146221 0 d41d8cd98f00b204e9800998ecf8427e ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1795441044 81313 115c5bf5287ae41b85c41faf0013cecc ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1095.pk" 1796144109 28976 135b3c98e82ee06485d55cdffcf3943a ""
@@ -22,6 +22,7 @@
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1000.pk" 1796150553 23808 986a41cccecb8dc915c86a1fc8ee5e35 ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk" 1796144004 26228 1b639ce53de3412fa8c9f81e44b88dee ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk" 1796144009 42516 d953e5001980fc5c51ec108e1aacd601 ""
+  "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecti0800.pk" 1796304223 24968 c2ebc134cb11eb0db6675d3fb8bee2f9 ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1095.pk" 1796144006 35204 56e58e41dbcf569f3a6e7cad38cd5278 ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1095.pk" 1796148267 21972 12d12f6bef0efcd09d963af47523768d ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk" 1796150692 24152 8188088ecb5d53f5f53245270865befd ""
@@ -49,6 +50,7 @@
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecrm1200.tfm" 993062126 3152 4850ff0163852b7fab34bd55e1197f28 ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecrm1440.tfm" 993062128 3168 3bd7b08ba4330af81521911744311212 ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecrm1728.tfm" 993062128 3168 11457c8185ce67fb79662ba8b03d6db1 ""
+  "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecti0800.tfm" 993062316 2840 b6fc7cd2d2eed024b253ee3d8fe2d4cb ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ecti1095.tfm" 993062322 2852 cf233cde705f180d95560390f0f826e7 ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ectt1095.tfm" 993062342 1352 fa21dcb5ddc7d1dc47d14cd897fdeb0f ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/fonts/tfm/jknappen/ec/ectt1200.tfm" 993062344 1348 c48a0620e07683860afba1730adf9e53 ""
@@ -310,10 +312,10 @@
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/tex/latex/wrapfig/wrapfig.sty" 1044403200 26220 3701aebf80ccdef248c0c20dd062fea9 ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
-  "Capa.aux" 1796300188 4157 494e5c90177b9554f0eb4c8085ca9ed8 "pdflatex"
+  "Capa.aux" 1796306710 4157 494e5c90177b9554f0eb4c8085ca9ed8 "pdflatex"
   "Capa.tex" 1796145102 1088 1d2eb601ab0a215a4ece0199f5e679bf ""
   "Packages.tex" 1796217482 3513 dad67937c12cfa60ad1090b3eaa8dcc7 ""
-  "bibliography.aux" 1796300195 4167 0f4275ed68d9105c6805ab48634e08b7 "pdflatex"
+  "bibliography.aux" 1796306717 4167 0f4275ed68d9105c6805ab48634e08b7 "pdflatex"
   "bibliography.tex" 0 -1 0 ""
   "c:/Users/gabmh/Downloads/GTA_report/main.tex" 1796298897 774 4c905616fe05fd19e604a0ff078c563b ""
   "images/route_TP1.png" 1796297942 736074 9aac9370e20815939d13d89f8aff4826 ""
@@ -322,12 +324,12 @@
   "images/route_TP4.png" 1796297946 823829 f856afed7c05b139c9c053fc9fcc5979 ""
   "images/route_TP5.png" 1796297948 582454 30eb9793f84fe2327f26fd2569431e7a ""
   "images/tecnico.png" 1796143573 278033 15c6a4372d854d07662367edeee4bb0c ""
-  "main.aux" 1796300195 14899 8eab29da14796ddf6e990e5774cedc75 "pdflatex"
+  "main.aux" 1796306718 14899 e88c4c7059616d56f8e4c095ae5c3e98 "pdflatex"
   "main.bbl" 1796300182 17348 be8ffa199c0065da1b31be8074d45295 "biber main"
-  "main.lof" 1796300195 1110 ba94ddf345f10c80559a14319d286203 "pdflatex"
-  "main.run.xml" 1796300195 2404 2344ec77b75ab374a6154d00ef7797ad "pdflatex"
+  "main.lof" 1796306718 1110 ba94ddf345f10c80559a14319d286203 "pdflatex"
+  "main.run.xml" 1796306718 2404 2344ec77b75ab374a6154d00ef7797ad "pdflatex"
   "main.tex" 1796298897 774 4c905616fe05fd19e604a0ff078c563b ""
-  "main.toc" 1796300195 848 35b9df2e50d5568211c4f889f5031a4a "pdflatex"
+  "main.toc" 1796306718 848 96791dd1432ca1609473fce3ea30aeb5 "pdflatex"
   "tables/charges_TP1.tex" 1796297942 1153 a4649cf5f86843136fe09a4749435c5f ""
   "tables/charges_TP2.tex" 1796297944 1887 f8f78aec33e3f258c11c25d38b5a6ece ""
   "tables/charges_TP3.tex" 1796297945 1355 2283d91334eb7218a8c714bce71d8d5d ""
