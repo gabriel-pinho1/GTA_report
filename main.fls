@@ -530,16 +530,13 @@ INPUT .\main.lof
 INPUT .\main.lof
 INPUT main.lof
 OUTPUT main.lof
-INPUT .\1.Introduction.tex
-INPUT .\1.Introduction.tex
-INPUT 1.Introduction.tex
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm0800.tfm
-INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm0600.tfm
 INPUT .\2 calculations.tex
 INPUT .\2 calculations.tex
 INPUT .\2 calculations.tex
 INPUT .\2 calculations.tex
 INPUT 2 calculations.tex
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm0800.tfm
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm0600.tfm
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\tcrm1095.tfm
 INPUT .\tables\summary_batch.tex
 INPUT .\tables\summary_batch.tex
@@ -571,6 +568,8 @@ INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\public\esint\esint1
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm1200.tfm
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecbx1200.tfm
 INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecbx0800.tfm
+INPUT C:\Users\gabmh\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecbx0600.tfm
 INPUT .\images\route_TP1.png
 INPUT .\images\route_TP1.png
 INPUT .\images\route_TP1.png
@@ -621,11 +620,6 @@ INPUT .\images\route_TP5.png
 INPUT .\tables\charges_TP5.tex
 INPUT .\tables\charges_TP5.tex
 INPUT tables\charges_TP5.tex
-INPUT .\3 conclusions.tex
-INPUT .\3 conclusions.tex
-INPUT .\3 conclusions.tex
-INPUT .\3 conclusions.tex
-INPUT 3 conclusions.tex
 INPUT .\4 anexx.tex
 INPUT .\4 anexx.tex
 INPUT .\4 anexx.tex

@@ -5,6 +5,6 @@
 \contentsline {paragraph}{Service Units and ATC Charging Formulas.}{5}{paragraph*.3}%
 \contentsline {section}{\numberline {3}Results and Discussion}{6}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Europe--Africa Corridors (\texttt {TP1} and \texttt {TP4})}{6}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}South Atlantic Corridor (\texttt {TP3})}{9}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}North Atlantic Crossings and Oceanic Flat Fees (\texttt {TP2} and \texttt {TP5})}{10}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Conclusion}{14}{section.4}%
+\contentsline {subsection}{\numberline {3.2}South Atlantic Corridor (\texttt {TP3})}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}North Atlantic Crossings (\texttt {TP2} and \texttt {TP5})}{12}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Conclusion}{15}{section.4}%

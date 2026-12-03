@@ -85,7 +85,14 @@ COORDS = {
     "VNA": (-8.845479965209961, 13.2475004196167),
 }
 
-# ERC regions billed via flat per-crossing or weight-banded fees rather than distance-scaled unit rates
+# Non-EUROCONTROL ERC regions billed via continuous EUROCONTROL-style service units (C_i = t_i * N_i)
+CONTINUOUS_UNIT_RATE_ERC = {
+    "MOROCCO",
+    "ALGERIA",
+    "OCEANIC FRENCH GUYANA",
+}
+
+# ERC regions billed via flat per-crossing or weight-banded fees
 FLAT_OR_BANDED_ERC = {
     "GHANA",
     "SAO TOME PRINCIPE",
@@ -251,17 +258,24 @@ with pd.ExcelWriter("atc_analysis.xlsx", engine="openpyxl") as writer:
             d_fac = d_chg / 100.0
             n_su = d_fac * p_fac
 
-            is_distance_scaled = (ctype == "ERC") and (reg not in FLAT_OR_BANDED_ERC)
+            is_unit_rate_erc = (ctype == "ERC") and ("EUROCONTROL" in reg or reg in CONTINUOUS_UNIT_RATE_ERC)
+            if is_unit_rate_erc:
+                tariff_basis = "Continuous Unit-Rate (ERC)"
+            elif ctype == "ERC" and reg not in FLAT_OR_BANDED_ERC:
+                tariff_basis = "Matrix / National-Formula ERC"
+            else:
+                tariff_basis = "Flat / Banded / Non-ERC"
+
             implied_rate = (
                 round(loc_chg / n_su, 2)
-                if (is_distance_scaled and n_su > 0 and loc_chg > 0)
+                if (is_unit_rate_erc and n_su > 0 and loc_chg > 0)
                 else float("nan")
             )
 
             zones.append({
                 "Region": reg,
                 "Type": ctype,
-                "Tariff_Basis": "Distance-Scaled" if is_distance_scaled else "Flat / Fixed / Non-ERC",
+                "Tariff_Basis": tariff_basis,
                 "Entry": ent,
                 "Entry_Lat": round(c_in[0], 4),
                 "Entry_Lon": round(c_in[1], 4),
