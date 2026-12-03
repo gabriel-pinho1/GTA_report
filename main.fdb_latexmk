@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber main"] 1796300177.79046 "main.bcf" "main.bbl" "main" 1796306719.25398 0
-  "bibliography.bib" 1796298212 5032 02ac41b27c37722c801372f0bc78f989 ""
-  "main.bcf" 1796306718 111803 fb99c2fa22c6cc88f68f999f18d35b0c "pdflatex"
+["biber main"] 1796307707.67955 "main.bcf" "main.bbl" "main" 1796307726.42504 0
+  "bibliography.bib" 1796307322 5716 7e53157e8a21ba8627aba16c8803a9a4 ""
+  "main.bcf" 1796307725 112128 8d2e8c72a92fef6c5e591a2f9b017d9a "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796306705.02079 "c:/Users/gabmh/Downloads/GTA_report/main.tex" "main.pdf" "main" 1796306719.25609 0
-  "2 calculations.tex" 1796306691 35577 74b83aa07767a69fc0ab77e09a8eea7d ""
+["pdflatex"] 1796307712.22302 "c:/Users/gabmh/Downloads/GTA_report/main.tex" "main.pdf" "main" 1796307726.42702 0
+  "2 calculations.tex" 1796307691 35960 f333375043bd1248a0131f47f95796d7 ""
   "4 anexx.tex" 1796146221 0 d41d8cd98f00b204e9800998ecf8427e ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1795441044 81313 115c5bf5287ae41b85c41faf0013cecc ""
   "C:/Users/gabmh/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1095.pk" 1796144109 28976 135b3c98e82ee06485d55cdffcf3943a ""
@@ -312,10 +312,10 @@
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/tex/latex/wrapfig/wrapfig.sty" 1044403200 26220 3701aebf80ccdef248c0c20dd062fea9 ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "C:/Users/gabmh/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
-  "Capa.aux" 1796306710 4157 494e5c90177b9554f0eb4c8085ca9ed8 "pdflatex"
+  "Capa.aux" 1796307717 4157 494e5c90177b9554f0eb4c8085ca9ed8 "pdflatex"
   "Capa.tex" 1796145102 1088 1d2eb601ab0a215a4ece0199f5e679bf ""
   "Packages.tex" 1796217482 3513 dad67937c12cfa60ad1090b3eaa8dcc7 ""
-  "bibliography.aux" 1796306717 4167 0f4275ed68d9105c6805ab48634e08b7 "pdflatex"
+  "bibliography.aux" 1796307725 4167 734170ebd75216fdd4bc49e6f7a11225 "pdflatex"
   "bibliography.tex" 0 -1 0 ""
   "c:/Users/gabmh/Downloads/GTA_report/main.tex" 1796298897 774 4c905616fe05fd19e604a0ff078c563b ""
   "images/route_TP1.png" 1796297942 736074 9aac9370e20815939d13d89f8aff4826 ""
@@ -324,12 +324,12 @@
   "images/route_TP4.png" 1796297946 823829 f856afed7c05b139c9c053fc9fcc5979 ""
   "images/route_TP5.png" 1796297948 582454 30eb9793f84fe2327f26fd2569431e7a ""
   "images/tecnico.png" 1796143573 278033 15c6a4372d854d07662367edeee4bb0c ""
-  "main.aux" 1796306718 14899 e88c4c7059616d56f8e4c095ae5c3e98 "pdflatex"
-  "main.bbl" 1796300182 17348 be8ffa199c0065da1b31be8074d45295 "biber main"
-  "main.lof" 1796306718 1110 ba94ddf345f10c80559a14319d286203 "pdflatex"
-  "main.run.xml" 1796306718 2404 2344ec77b75ab374a6154d00ef7797ad "pdflatex"
+  "main.aux" 1796307725 15285 6092548afdca011cad56ecbe6a6f6e2a "pdflatex"
+  "main.bbl" 1796307712 18317 d2177f05de4d1a513e7e3f30a41bb22f "biber main"
+  "main.lof" 1796307725 1110 ba94ddf345f10c80559a14319d286203 "pdflatex"
+  "main.run.xml" 1796307725 2404 f280066b84cabb6f82b7eb1bf51fff18 "pdflatex"
   "main.tex" 1796298897 774 4c905616fe05fd19e604a0ff078c563b ""
-  "main.toc" 1796306718 848 96791dd1432ca1609473fce3ea30aeb5 "pdflatex"
+  "main.toc" 1796307725 848 96791dd1432ca1609473fce3ea30aeb5 "pdflatex"
   "tables/charges_TP1.tex" 1796297942 1153 a4649cf5f86843136fe09a4749435c5f ""
   "tables/charges_TP2.tex" 1796297944 1887 f8f78aec33e3f258c11c25d38b5a6ece ""
   "tables/charges_TP3.tex" 1796297945 1355 2283d91334eb7218a8c714bce71d8d5d ""

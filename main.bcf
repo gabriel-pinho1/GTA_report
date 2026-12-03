@@ -2377,23 +2377,25 @@
     <bcf:citekey order="10" intorder="1">eurocontrol2021</bcf:citekey>
     <bcf:citekey order="11" intorder="1">eurocontrol2021</bcf:citekey>
     <bcf:citekey order="11" intorder="2">france_aip</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">eurocontrol2021</bcf:citekey>
-    <bcf:citekey order="12" intorder="2">icaodoc7100</bcf:citekey>
-    <bcf:citekey order="12" intorder="3">asecna2026</bcf:citekey>
-    <bcf:citekey order="12" intorder="4">ukcaa2026</bcf:citekey>
-    <bcf:citekey order="12" intorder="5">eurocontrol2026</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">eu_reg2019_317</bcf:citekey>
+    <bcf:citekey order="12" intorder="2">portugal_aip</bcf:citekey>
+    <bcf:citekey order="12" intorder="3">icaodoc7100</bcf:citekey>
+    <bcf:citekey order="12" intorder="4">asecna2026</bcf:citekey>
+    <bcf:citekey order="12" intorder="5">ukcaa2026</bcf:citekey>
     <bcf:citekey order="13" intorder="1">eurocontrol2026</bcf:citekey>
-    <bcf:citekey order="13" intorder="2">icaodoc7100</bcf:citekey>
-    <bcf:citekey order="13" intorder="3">asecna2026</bcf:citekey>
-    <bcf:citekey order="13" intorder="4">nama_aip</bcf:citekey>
-    <bcf:citekey order="13" intorder="5">enna_angola_aip</bcf:citekey>
-    <bcf:citekey order="13" intorder="6">ukcaa2026</bcf:citekey>
-    <bcf:citekey order="13" intorder="7">eurocontrol_shanwick</bcf:citekey>
-    <bcf:citekey order="13" intorder="8">navcanada2026</bcf:citekey>
-    <bcf:citekey order="13" intorder="9">brazil_aip</bcf:citekey>
-    <bcf:citekey order="13" intorder="10">france_aip</bcf:citekey>
-    <bcf:citekey order="13" intorder="11">iceland_eaip</bcf:citekey>
-    <bcf:citekey order="13" intorder="12">nats_denice</bcf:citekey>
+    <bcf:citekey order="13" intorder="2">portugal_aip</bcf:citekey>
+    <bcf:citekey order="13" intorder="3">icaodoc7100</bcf:citekey>
+    <bcf:citekey order="13" intorder="4">asecna2026</bcf:citekey>
+    <bcf:citekey order="13" intorder="5">nama_aip</bcf:citekey>
+    <bcf:citekey order="13" intorder="6">enna_angola_aip</bcf:citekey>
+    <bcf:citekey order="13" intorder="7">ukcaa2026</bcf:citekey>
+    <bcf:citekey order="13" intorder="8">eurocontrol_shanwick</bcf:citekey>
+    <bcf:citekey order="13" intorder="9">navcanada2026</bcf:citekey>
+    <bcf:citekey order="13" intorder="10">brazil_aip</bcf:citekey>
+    <bcf:citekey order="13" intorder="11">france_aip</bcf:citekey>
+    <bcf:citekey order="13" intorder="12">iceland_eaip</bcf:citekey>
+    <bcf:citekey order="13" intorder="13">nats_denice</bcf:citekey>
+    <bcf:citekey order="13" intorder="14">faa_aip</bcf:citekey>
     <bcf:citekey order="14" intorder="1">eurocontrol2026</bcf:citekey>
     <bcf:citekey order="15" intorder="1">eurocontrol2026</bcf:citekey>
     <bcf:citekey order="16" intorder="1">icaodoc7100</bcf:citekey>
@@ -2414,25 +2416,28 @@
     <bcf:citekey order="29" intorder="1">france_aip</bcf:citekey>
     <bcf:citekey order="30" intorder="1">icaodoc7100</bcf:citekey>
     <bcf:citekey order="31" intorder="1">eurocontrol2026</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">eurocontrol2026</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">navcanada2026</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">portugal_aip</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">faa_aip</bcf:citekey>
     <bcf:citekey order="34" intorder="1">navcanada2026</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">ukcaa2026</bcf:citekey>
-    <bcf:citekey order="35" intorder="2">eurocontrol_shanwick</bcf:citekey>
-    <bcf:citekey order="35" intorder="3">nats_denice</bcf:citekey>
-    <bcf:citekey order="36" intorder="1">eurocontrol2026</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">navcanada2026</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">ukcaa2026</bcf:citekey>
+    <bcf:citekey order="36" intorder="2">eurocontrol_shanwick</bcf:citekey>
+    <bcf:citekey order="36" intorder="3">nats_denice</bcf:citekey>
     <bcf:citekey order="37" intorder="1">eurocontrol2026</bcf:citekey>
-    <bcf:citekey order="38" intorder="1">nats_denice</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">iceland_eaip</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">ukcaa2026</bcf:citekey>
-    <bcf:citekey order="40" intorder="2">eurocontrol_shanwick</bcf:citekey>
-    <bcf:citekey order="40" intorder="3">nats_denice</bcf:citekey>
-    <bcf:citekey order="41" intorder="1">ukcaa2026</bcf:citekey>
-    <bcf:citekey order="41" intorder="2">eurocontrol_shanwick</bcf:citekey>
-    <bcf:citekey order="42" intorder="1">eurocontrol2026</bcf:citekey>
-    <bcf:citekey order="43" intorder="1">eurocontrol2026</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">eurocontrol2026</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">portugal_aip</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">nats_denice</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">iceland_eaip</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">ukcaa2026</bcf:citekey>
+    <bcf:citekey order="42" intorder="2">eurocontrol_shanwick</bcf:citekey>
+    <bcf:citekey order="42" intorder="3">nats_denice</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">ukcaa2026</bcf:citekey>
+    <bcf:citekey order="43" intorder="2">eurocontrol_shanwick</bcf:citekey>
     <bcf:citekey order="44" intorder="1">eurocontrol2026</bcf:citekey>
-    <bcf:citekey order="45" intorder="1" nocite="1">*</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">eurocontrol2026</bcf:citekey>
+    <bcf:citekey order="46" intorder="1">eurocontrol2026</bcf:citekey>
+    <bcf:citekey order="47" intorder="1">portugal_aip</bcf:citekey>
+    <bcf:citekey order="48" intorder="1" nocite="1">*</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
