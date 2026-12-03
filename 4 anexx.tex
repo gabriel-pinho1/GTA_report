@@ -1,0 +1,71 @@
+\appendix
+\section{ATC Distance and Service-Unit Calculation Routines}
+\label{app:calc_code}
+
+Listing~\ref{lst:atc_calculations} presents the Python routines used to compute spherical orthodromic distances ($D_{\text{GC}}$, $D_{\text{flown}}$, and $D_{i,\text{ortho}}$), terminal distance deductions, aircraft weight factors ($p$), EUROCONTROL-style service units ($N_i$), and implied unit rates ($t_i = C_i / N_i$) across all audited flight segments.
+
+\begin{lstlisting}[style=pythonannex, caption={Python functions for orthodromic distance, service-unit, and implied unit-rate calculations.}, label={lst:atc_calculations}]
+import math
+
+EARTH_RADIUS_KM = 6371.0
+
+# Non-EUROCONTROL ERC regions billed via continuous service units (C_i = t_i * N_i)
+CONTINUOUS_UNIT_RATE_ERC = {
+    "MOROCCO",
+    "ALGERIA",
+    "OCEANIC FRENCH GUYANA",
+}
+
+
+def dist_km(c1, c2):
+    """Compute spherical orthodromic surface distance (km) between two (lat, lon) pairs."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (*c1, *c2))
+    cos_a = (
+        math.sin(lat1) * math.sin(lat2)
+        + math.cos(lat1) * math.cos(lat2) * math.cos(lon2 - lon1)
+    )
+    return EARTH_RADIUS_KM * math.acos(max(-1.0, min(1.0, cos_a)))
+
+
+def compute_route_metrics(wpts, coords_map, mtow_t):
+    """Compute direct great-circle distance, cumulative flown distance, and weight factor p."""
+    coords = [coords_map[w] for w in wpts]
+    direct_km = round(dist_km(coords[0], coords[-1]), 2)
+    flown_km = round(
+        sum(dist_km(coords[i], coords[i + 1]) for i in range(len(coords) - 1)), 2
+    )
+    p_fac = round(math.sqrt(mtow_t / 50.0), 2)
+    return direct_km, flown_km, p_fac
+
+
+def compute_sector_metrics(reg, ent, ext, ctype, loc_chg, wpts, coords_map, p_fac):
+    """Compute chargeable distance, service units N_i, and implied unit rate t_i for sector i."""
+    d_ortho = dist_km(coords_map[ent], coords_map[ext])
+    ded = (
+        20.0
+        if ("EUROCONTROL" in reg and (ent == wpts[0] or ext == wpts[-1]) and d_ortho > 20.0)
+        else 0.0
+    )
+    d_chg = max(0.0, d_ortho - ded)
+    d_fac = d_chg / 100.0
+    n_su = d_fac * p_fac
+
+    is_unit_rate_erc = (ctype == "ERC") and (
+        "EUROCONTROL" in reg or reg in CONTINUOUS_UNIT_RATE_ERC
+    )
+    implied_rate = (
+        round(loc_chg / n_su, 2)
+        if (is_unit_rate_erc and n_su > 0 and loc_chg > 0)
+        else float("nan")
+    )
+
+    return {
+        "Dist_Ortho_km": round(d_ortho, 2),
+        "Term_Ded_km": ded,
+        "Dist_Chg_km": round(d_chg, 2),
+        "Dist_Factor_d": round(d_fac, 3),
+        "Weight_Factor_p": p_fac,
+        "Service_Units_N": round(n_su, 2),
+        "Implied_Unit_Rate": implied_rate,
+    }
+\end{lstlisting}
